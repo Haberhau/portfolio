@@ -52,7 +52,8 @@
 .cells > * + * { border-left: 0; }
 
 @media (max-width: 999px), (max-aspect-ratio: 5/4) {
-  .c-head { min-height: 70svh; }
+  .c-head { min-height: 0; gap: 3rem; }
+  .c-row a { display: inline-block; padding-block: 14px; margin-block: -14px; }
   .c-title, .next strong { font-size: 3.2rem; }
   .c-foot, .part, .c-facts, .ruled { grid-template-columns: 1fr; }
   .c-foot .tools { justify-self: start; text-align: left; }

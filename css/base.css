@@ -81,4 +81,12 @@ footer .legal { grid-column: 4; align-self: end; text-align: right; }
   .hd p:not(.caps) { grid-column: 1; }
   footer { grid-template-columns: 1fr 1fr; }
   footer .legal { grid-column: 1 / -1; text-align: left; }
+  .blk { padding-bottom: 4.5rem; }
+  .hd { margin-bottom: 3rem; }
+  .cell { min-height: 3.5rem; }
+  /* a thumb-sized touch area around the small links, without moving the text */
+  .tl, .logo { display: inline-block; padding-block: 14px; margin-block: -14px; }
+  footer div { gap: 0; }
+  footer div a { padding: 13px 0; }
+  footer .legal a { display: inline-block; padding-block: 13px; margin-block: -13px; }
 }

@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/InterTight-Bold-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
-<link rel="stylesheet" href="css/base.css?v=1">
+<link rel="stylesheet" href="css/base.css?v=2">
 <style>
 /* This page only: the hero, the readout, the cases, the table, the path and the room. The shared rules are in css/base.css. */
 
@@ -185,8 +185,13 @@
   .skills div { grid-template-columns: 1fr; gap: 6px; }
   .cells { grid-template-columns: 1fr; }
   .cells > * + * { border-left: 1px solid currentColor; border-top: 0; }
-  .room { --band: 34svh; }
+  .cells { margin-top: 2.5rem; }
+  .case + .case, .room .case + .case { margin-top: 4.5rem; }
+  .room .close { min-height: 0; }
+  .room { --band: 26svh; }
   .room body::before { content: ""; position: fixed; inset: 0 0 auto; height: calc(var(--top) + var(--band) + 20px); background: var(--strip, var(--light)); z-index: 3; transition: background-color .6s var(--ease); }
+  /* the text fades out under the band instead of being cut mid-line */
+  .room body::after { content: ""; position: fixed; left: 0; right: 0; top: calc(var(--top) + var(--band) + 19px); height: 32px; background: linear-gradient(var(--strip, var(--light)), transparent); z-index: 3; pointer-events: none; }
   .room .plate { left: 0; top: 0; width: 100vw; height: 100svh; }   /* the opening fills the phone too, then shrinks to the band */
   .room.lit .plate { top: var(--top); left: 0; width: 100vw; height: calc(var(--band) + 10px); }
   .room .plate figcaption { display: none; }
@@ -195,11 +200,17 @@
   .room main { padding-top: calc(var(--band) + 20px); }
   .room .blk:not(.hero), .room footer { box-shadow: none; }
   .room .hero { min-height: calc(100svh - var(--band) - 20px); padding-top: calc(var(--top) + 16px); gap: 28px; }
-  .room .case + .case { margin-top: 12vh; }
-  .room .story .hint { display: none; }
-  .room .story .chapters { top: calc(var(--top) + var(--band) + 30px); }
-  .room .story .progress { top: calc(var(--top) + var(--band) + 60px); }
-  .room .count { font-size: 6rem; top: calc(var(--top) + var(--band) + 80px); }
+  /* the path: pinned just below the band, so no empty screen before it pins; the year lives in each step's date line */
+  .room .story { height: 460vh; }
+  .room .story .sticky { top: calc(var(--top) + var(--band) + 20px); height: calc(100svh - var(--top) - var(--band) - 20px); }
+  .room .story .hint, .room .count { display: none; }
+  .room .story .chapters { top: 6px; gap: 0 18px; }
+  .chapters button { padding: 14px 8px; margin: 0 -8px; }
+  .room .story .progress { top: 52px; }
+  .room .story .steps-up { top: 66px; bottom: auto; }   /* each step right under the tabs, not at the foot */
+  .room .story .steps-up li { top: 0; bottom: auto; padding-top: 0; border-top: 0;
+    opacity: clamp(0, calc((var(--o, 0) - .5) * 2), 1); }   /* the progress line above is its rule; one step out before the next comes in, as they share the top */
+  .close .row a { display: inline-block; padding-block: 14px; margin-block: -14px; }
   .room .story .steps-up h3 { font-size: 1.9rem; }
 }
 </style>
