@@ -11,7 +11,7 @@
   (() => {
     const h = document.documentElement; h.classList.add('js', 'look-flat');
     let gl = false; try { gl = !!document.createElement('canvas').getContext('webgl2'); } catch {}
-    if (gl && !matchMedia('(prefers-reduced-motion: reduce)').matches) { h.classList.add('room'); setTimeout(() => h.classList.add('lit'), 3000); }
+    if (gl && !matchMedia('(prefers-reduced-motion: reduce)').matches) { h.classList.add('room'); setTimeout(() => h.classList.add('lit'), 9000); /* safety only: room.js docks the card itself */ }
   })();
 </script>
 <link rel="canonical" href="https://haberhau.github.io/portfolio/">
@@ -111,14 +111,14 @@
    The text column is the left half; every block's colour runs on under the card. */
 .plate { display: none; }
 .room .plate { display: block; position: fixed; z-index: 4; margin: 0; left: 10px; top: 10px; width: calc(100vw - 20px); height: calc(100vh - 20px); overflow: hidden; background: #0d0806;
-  transition: left 1.5s var(--ease), top 1.5s var(--ease), width 1.5s var(--ease), height 1.5s var(--ease), color .6s var(--ease); }
+  transition: left 1.8s var(--ease), top 1.8s var(--ease), width 1.8s var(--ease), height 1.8s var(--ease), color .6s var(--ease); }
 /* lit: no box any more. The right column from the bar to the bottom; room.js paints its background in the block's colour */
 .room.lit .plate { left: 50vw; top: var(--top); width: 50vw; height: calc(100vh - var(--top)); background: none; }
 .room #room { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
 .room #room:active { cursor: grabbing; }
 .room .plate figcaption { position: absolute; left: 10px; right: 10px; top: 14px; display: flex; gap: 14px; pointer-events: none; opacity: 0; transition: opacity .4s var(--ease); }
 .room .plate figcaption span:first-child::before { content: ""; display: inline-block; width: .62em; height: .62em; margin-right: .35em; background: currentColor; }
-.room.lit .plate figcaption { opacity: 1; transition-delay: 1.5s; }
+.room.lit .plate figcaption { opacity: 1; transition-delay: 1.8s; }
 .room main, .room footer { width: 50vw; }
 .room .blk:not(.hero) { box-shadow: 50vw 0 0 var(--bg); }
 .room .hd { grid-template-columns: 1fr; }
@@ -126,9 +126,9 @@
 .room footer { box-shadow: 50vw 0 0 var(--light); }
 
 /* the opening: the dark card fills the screen, the lamp clicks on, the card moves to the right half and the page comes up */
-.room .hero > *, .room .top { opacity: 0; transition: opacity 1s var(--ease); }
-.room.lit .hero > * { opacity: 1; transition-delay: .4s; }
-.room.lit .top { opacity: 1; transition-delay: .9s; }
+.room .hero > *, .room .top { opacity: 0; transition: opacity 1.2s var(--ease); }
+.room.lit .hero > * { opacity: 1; transition-delay: .7s; }
+.room.lit .top { opacity: 1; transition-delay: 1.3s; }
 
 /* room between the stations, so the figure has time to act each one out */
 .room .case + .case { margin-top: 22vh; }
@@ -464,7 +464,7 @@
 <script type="module">
 // Load the room once the page is up; if it fails, fall back to the plain page.
 if (document.documentElement.classList.contains('room'))
-  import('./js/room.js?v=1').then(m => m.start()).catch(err => { console.warn('room off:', err); document.documentElement.classList.remove('room'); });
+  import('./js/room.js?v=2').then(m => m.start()).catch(err => { console.warn('room off:', err); document.documentElement.classList.remove('room'); });
 </script>
 </body>
 </html>
