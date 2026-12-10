@@ -130,6 +130,15 @@
 .room.lit .hero > * { opacity: 1; transition-delay: .7s; }
 .room.lit .top { opacity: 1; transition-delay: 1.3s; }
 
+/* the greeting on the dark card: in once the first frame is drawn, out as the card docks. Difference keeps it
+   white on the dark room and black once the lamp has lit the room to the page's white. */
+.hello { display: none; }
+.room .hello { display: block; position: absolute; left: 2.5rem; bottom: 2.5rem; color: #fff; mix-blend-mode: difference; pointer-events: none;
+  font-size: 7rem; line-height: .84; letter-spacing: -.05em; opacity: 0; translate: 0 .15em; transition: opacity 1s var(--ease), translate 1s var(--ease); }
+.hello span { display: block; }
+.room.on .hello { opacity: 1; translate: none; transition-delay: .3s; }
+.room.lit .hello { opacity: 0; transition: opacity .5s var(--ease); transition-delay: 0s; }
+
 /* room between the stations, so the figure has time to act each one out */
 .room .case + .case { margin-top: 22vh; }
 .room .stage:has(svg) { display: none; }
@@ -178,8 +187,10 @@
   .cells > * + * { border-left: 1px solid currentColor; border-top: 0; }
   .room { --band: 34svh; }
   .room body::before { content: ""; position: fixed; inset: 0 0 auto; height: calc(var(--top) + var(--band) + 20px); background: var(--strip, var(--light)); z-index: 3; transition: background-color .6s var(--ease); }
-  .room .plate, .room.lit .plate { top: var(--top); left: 0; width: 100vw; height: calc(var(--band) + 10px); transition: color .6s var(--ease); }
+  .room .plate { left: 0; top: 0; width: 100vw; height: 100svh; }   /* the opening fills the phone too, then shrinks to the band */
+  .room.lit .plate { top: var(--top); left: 0; width: 100vw; height: calc(var(--band) + 10px); }
   .room .plate figcaption { display: none; }
+  .room .hello { left: var(--pad); bottom: 2rem; font-size: 3.6rem; }
   .room main, .room footer { width: auto; }
   .room main { padding-top: calc(var(--band) + 20px); }
   .room .blk:not(.hero), .room footer { box-shadow: none; }
@@ -195,7 +206,7 @@
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
-<figure class="plate" aria-hidden="true"><canvas id="room"></canvas><figcaption class="p-s"><span id="fignum">Fig. 01</span><span id="figcap">The desk, most evenings. The screen shows code.</span></figcaption></figure>
+<figure class="plate" aria-hidden="true"><canvas id="room"></canvas><p class="hello">Hi, I'm Florian.<span>Come along.</span></p><figcaption class="p-s"><span id="fignum">Fig. 01</span><span id="figcap">The desk, most evenings. The screen shows code.</span></figcaption></figure>
 
 <header class="top" aria-label="Site">
   <a class="logo sq" href="#top">Florian Haberhauer</a>
@@ -464,7 +475,7 @@
 <script type="module">
 // Load the room once the page is up; if it fails, fall back to the plain page.
 if (document.documentElement.classList.contains('room'))
-  import('./js/room.js?v=2').then(m => m.start()).catch(err => { console.warn('room off:', err); document.documentElement.classList.remove('room'); });
+  import('./js/room.js?v=3').then(m => m.start()).catch(err => { console.warn('room off:', err); document.documentElement.classList.remove('room'); });
 </script>
 </body>
 </html>

@@ -262,17 +262,17 @@ export function start() {
     return { el, card: el.classList.contains('margin') ? el : el.closest('.copy, .wrap'), at: POINTS[name], a: +a, b: +b, g, paths: [casing, path], ends: [endCase, end], tick }; }) : [];
 
   // the opening: dark but for the screen, the lamp flickers on, the camera eases in
-  // The clock starts on the first drawn frame, so a slow load never eats the dark part. 1.2 s dark, the flicker,
+  // The clock starts on the first drawn frame (class .on: the greeting comes up), so a slow load never eats the dark part. 1.9 s dark, the flicker,
   // then the room holds lit at full size for a beat before the card docks (LIT).
-  let t0 = -1; const LIT = 2.9;
-  const power = e => e < 1.2 ? 0 : e < 1.3 ? 1 : e < 1.55 ? .12 : e < 1.7 ? .85 : e < 1.9 ? .25 : 1;
+  let t0 = -1; const LIT = 3.6;
+  const power = e => e < 1.9 ? 0 : e < 2 ? 1 : e < 2.25 ? .12 : e < 2.4 ? .85 : e < 2.6 ? .25 : 1;
   const bulbOn = new THREE.Color(0xfff3dc), bulbOff = new THREE.Color(0x2a2620);
 
   const centred = root.classList.contains('look-night');   // the cinema look keeps the scene in the middle, text below
   const tmp = new THREE.Vector3(), camPos = new THREE.Vector3(), camTgt = new THREE.Vector3();
   let T = toT(scrollY), lastCh = -1;
   function frame(now) {
-    if (t0 < 0) t0 = now; const time = now / 1000, e = (now - t0) / 1000, p = power(e);
+    if (t0 < 0) { t0 = now; root.classList.add('on'); } const time = now / 1000, e = (now - t0) / 1000, p = power(e);
     if (e > LIT && !root.classList.contains('lit')) root.classList.add('lit');
     const target = toT(scrollY); T += (target - T) * .12; if (Math.abs(target - T) < 1e-4) T = target;
     const front = T < 5.5, sf = T - 5.5;
@@ -281,7 +281,7 @@ export function start() {
     let i = 0; while (i < KEYS.length - 2 && T > KEYS[i + 1][0]) i++;
     const k = ease(clamp((T - KEYS[i][0]) / (KEYS[i + 1][0] - KEYS[i][0]), 0, 1));
     camPos.lerpVectors(KEYS[i][1], KEYS[i + 1][1], k); camTgt.lerpVectors(KEYS[i][2], KEYS[i + 1][2], k);
-    const dolly = 1 + .6 * (1 - clamp((e - .6) / 4.2, 0, 1)) ** 3;
+    const dolly = 1 + .6 * (1 - clamp((e - .8) / 4.8, 0, 1)) ** 3;
     eye.x += (look.x - eye.x) * .06; eye.y += (look.y - eye.y) * .06;
     tmp.copy(camPos).sub(camTgt).multiplyScalar((framed ? clamp(1.25 * H / W, 1, 1.75) : portrait ? 1.6 : 1) * dolly).applyAxisAngle(UP, -eye.x * .5); tmp.y += eye.y * .6;
     camera.position.copy(camTgt).add(tmp); camera.lookAt(camTgt);
