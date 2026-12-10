@@ -211,6 +211,12 @@
   .room .story .steps-up li { top: 0; bottom: auto; padding-top: 0; border-top: 0;
     opacity: clamp(0, calc((var(--o, 0) - .5) * 2), 1); }   /* the progress line above is its rule; one step out before the next comes in, as they share the top */
   .close .row a { display: inline-block; padding-block: 14px; margin-block: -14px; }
+  .email { font-size: min(2.15rem, 7.2vw); }   /* the address stays on one line */
+  .room .path { padding-bottom: 0; }   /* the pinned path already ends in its own empty room */
+  /* reading down through text the band steps aside (the page script sets .away); up, or at a scene, it comes back */
+  .room.lit .plate { transition: left 1.8s var(--ease), top 1.8s var(--ease), width 1.8s var(--ease), height 1.8s var(--ease), color .6s var(--ease), translate .5s var(--ease); }
+  .room body::before, .room body::after { transition: background-color .6s var(--ease), translate .5s var(--ease); }
+  .room.lit.away .plate, .room.lit.away body::before, .room.lit.away body::after { translate: 0 calc(-1 * (var(--band) + 20px)); }
   .room .story .steps-up h3 { font-size: 1.9rem; }
 }
 </style>
@@ -475,6 +481,13 @@
     const step = now => { const t = Math.min(1, (now - t0) / 1400); el.textContent = pre + (n * (1 - Math.pow(1 - t, 3))).toFixed(dec) + post; if (t < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step); }), { threshold: .6 });
   document.querySelectorAll('.facts dt').forEach(el => cio.observe(el));
+
+  // phones: the room band steps aside while you read down through text, and comes back when you scroll up or reach a scene
+  const phone = matchMedia('(max-width: 999px), (max-aspect-ratio: 5/4)'), scenes = [...document.querySelectorAll('.hero, #work, #story, #contact')];
+  let lastY = scrollY;
+  addEventListener('scroll', () => { const y = scrollY, d = y - lastY; if (Math.abs(d) < 8) return; lastY = y;
+    const mid = innerHeight / 2, inScene = scenes.some(el => { const r = el.getBoundingClientRect(); return r.top < mid && r.bottom > mid; });
+    root.classList.toggle('away', phone.matches && d > 0 && !inScene); }, { passive: true });
 
   document.getElementById('copy').onclick = async () => {
     const s = document.getElementById('copyStatus');
