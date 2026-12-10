@@ -1,70 +1,113 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Marginalia · Florian Haberhauer</title><meta name="description" content="A notebook you talk to. Dictate what's on your mind; Apple's on-device model sees the tasks, events and reminders in it, and you decide what to add."><link rel="canonical" href="https://haberhau.github.io/portfolio/projects/marginalia.html"><meta property="og:type" content="website"><meta property="og:url" content="https://haberhau.github.io/portfolio/projects/marginalia.html"><meta property="og:title" content="Marginalia · Florian Haberhauer"><meta property="og:description" content="A notebook you talk to. Dictate what's on your mind; Apple's on-device model sees the tasks, events and reminders in it, and you decide what to add."><meta property="og:image" content="https://haberhau.github.io/portfolio/img/share.jpg?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Florian Haberhauer: I read the numbers, then I build the tool. Three figures (90% less manual reporting work, MSc GPA 9.23, 13,486 products scraped) beside a framed still of a drawn volleyball court with Florian as the one orange figure."><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="preload" href="../fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../css/site.css?v=9"><link rel="stylesheet" href="project.css?v=8"><link rel="stylesheet" href="theme-marginalia.css?v=61"><script src="project.js?v=2" defer></script></head>
-<body class="theme-marginalia"><a class="skip-link" href="#main">Skip to content</a><header class="nav" aria-label="Site">
-  <a class="mark" href="../index.html"><i aria-hidden="true"></i>Florian Haberhauer</a>
-  <nav class="links" aria-label="Main"><a href="../index.html#work" aria-current="page">Work</a><a href="../story.html">My story</a><a href="../index.html#cv">CV</a><a href="../index.html#contact">Contact</a></nav>
-  <a class="btn small" href="../Florian-Haberhauer-CV.pdf" target="_blank" rel="noopener">View CV<span class="sr-only"> (opens in a new tab)</span></a>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="panel" aria-label="Menu"><span></span><span></span></button>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marginalia: say what's on your mind · Florian Haberhauer</title>
+<meta name="description" content="Marginalia, a notebook you talk to: Apple's on-device model finds the tasks and events in what you dictate. Runs entirely on the phone, with no backend.">
+<meta name="theme-color" content="#ffffff">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="canonical" href="https://haberhau.github.io/portfolio/projects/marginalia.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://haberhau.github.io/portfolio/projects/marginalia.html">
+<meta property="og:title" content="Marginalia: say what's on your mind">
+<meta property="og:description" content="Marginalia, a notebook you talk to: Apple's on-device model finds the tasks and events in what you dictate. Runs entirely on the phone, with no backend.">
+<meta property="og:image" content="https://haberhau.github.io/portfolio/img/share.jpg?v=4">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Florian Haberhauer: I put data and AI to work.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/InterTight-Bold-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/base.css?v=1">
+<link rel="stylesheet" href="../css/case.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" aria-label="Site">
+  <a class="logo sq" href="../index.html">Florian Haberhauer</a>
+  <nav aria-label="Main"><a href="../index.html#work" aria-current="page">Work</a><a href="../index.html#path">Path</a><a href="../index.html#contact">Contact</a><a href="../Florian-Haberhauer-CV.pdf" download="Florian-Haberhauer-CV.pdf">CV</a></nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="panel">Menu</button>
 </header>
 <nav class="panel" id="panel" aria-label="Menu">
-  <a href="../index.html#work">Work</a><a href="../story.html">My story</a><a href="../index.html#cv">CV</a><a href="../index.html#contact">Contact</a><a href="../Florian-Haberhauer-CV.pdf" target="_blank" rel="noopener">View CV<span class="sr-only"> (opens in a new tab)</span></a>
+  <a href="../index.html#work">Work</a><a href="../index.html#path">Path</a><a href="../index.html#contact">Contact</a>
+  <div class="meta p-s"><a href="../Florian-Haberhauer-CV.pdf" download="Florian-Haberhauer-CV.pdf">Download CV</a><a href="mailto:haberhauer34@gmail.com">Email</a><a href="https://www.linkedin.com/in/florian-haberhauer-774868225" target="_blank" rel="noopener">LinkedIn</a></div>
 </nav>
+
 <main id="main">
-<div class="project-hero">
-  <div class="crumbs"><a href="../index.html#work"><span aria-hidden="true">←</span> All work</a><span>Project 09 of 10</span></div>
-  <h1>Say what's on your mind<br>Marginalia finds <em>the next step</em></h1><p class="meta"><b>Marginalia</b> · iOS app · in testing</p>
-  <p class="lede">A notebook you talk to. Dictate a thought the way it comes out, and Apple's on-device model sees what's in it: a task, an event, a reminder. You decide what to add.</p>
-  <p class="facts-line">Runs entirely on the phone, on Apple's built-in AI.</p>
-</div>
-<div class="project-story">
-  <section class="story-section">
-    <h2>Talk first, <em>sort later.</em></h2>
-    <p>Most to-do apps want you to sort things while you're still thinking. Marginalia lets you just talk: you dictate, the words appear as you say them, and when you're done it reads the whole thing and suggests what to do with it.</p>
-    <div class="notebook">
-      <div class="demo-heading"><span>DICTATION EXAMPLE</span><button id="reset-demo" type="button">Start over</button></div>
-      <button id="dictate" class="mic" type="button"><span class="mic-dot" aria-hidden="true"></span><span class="mic-label">Start dictating</span></button>
-      <blockquote id="transcript" aria-live="polite"></blockquote>
-      <p class="caption" id="seen" hidden>Seen in what you said</p>
-      <div class="suggestion" hidden><div><h3>Call mom <small class="event">Event</small></h3><p>Tomorrow · 18:00 · About Sunday</p></div><button class="confirm event" type="button">Add event</button></div>
-      <div class="suggestion" hidden><div><h3>Buy a lamp <small class="task">Task</small></h3><p>Before the weekend · For the hallway</p></div><button class="confirm" type="button">Add task</button></div>
-      <p id="demo-status" class="caption" role="status">Press the microphone and listen in.</p>
-    </div>
-    <p class="caption">A web illustration of the flow: the transcript and the suggestions are scripted, and no speech recognition or language model runs on this page.</p>
-  </section>
-  <section class="story-section">
-    <h2>The intelligence stays <em>on the phone.</em></h2>
-    <p>Everything happens on the phone. Apple's on-device Speech framework writes down what you say as you say it, and the language model built into Apple Intelligence turns the finished note into structured suggestions. Both ship with iOS, so there's no AI service to pay for, no account and no backend.</p><p>It works offline, and nothing lands in your calendar or reminders until you confirm it. Built with AI coding agents.</p>
-    <div class="tags"><span>iOS</span><span>Speech framework</span><span>Foundation Models</span><span>No backend</span><span>AI coding agents</span></div>
-  </section>
-  <section class="story-section">
-    <h2>A notebook <em>still in testing.</em></h2>
-    <p>Marginalia is in testing now.</p>
-  </section>
-</div>
-<a class="next-project" href="sprintkit.html"><span>Next · Project 10 of 10</span><strong>sprintkit</strong><span aria-hidden="true">→</span></a>
-<section class="talk" aria-labelledby="talk-h"><h2 id="talk-h">Hiring for a data role? Let's talk.</h2>
-<div class="actions"><a class="btn" href="mailto:haberhauer34@gmail.com?subject=Hello%20Florian">Email me</a><a class="btn ghost" href="../Florian-Haberhauer-CV.pdf" target="_blank" rel="noopener">View CV<span class="sr-only"> (opens in a new tab)</span></a></div></section>
+<header class="blk c-head">
+  <div class="c-row p-s"><a class="sq" href="../index.html#work">All work</a><span>Case 08 of 09</span></div>
+  <h1 class="c-title">Marginalia: say what's on your mind</h1>
+  <div class="c-foot">
+    <p class="p-l">A notebook you talk to. Dictate a thought the way it comes out, and Apple's on-device model sees what's in it: a task, an event, a reminder. You decide what to add.</p>
+    <p class="p-s tools">Built with AI · iOS app, in testing<br><span class="mute">Speech framework · Foundation Models · no backend</span></p>
+  </div>
+</header>
+
+<section class="blk lamp" aria-label="In numbers">
+  <dl class="c-facts"><div><dt>0</dt><dd class="p-l">servers: everything runs on the phone</dd></div><div><dt>Offline</dt><dd class="p-l">it works without a connection</dd></div><div><dt>€0</dt><dd class="p-l">for an AI service: the model ships with iOS</dd></div></dl>
+</section>
+
+<section class="blk part" aria-labelledby="p1" data-reveal>
+  <h2 class="caps sq" id="p1">The idea</h2>
+  <div>
+    <p class="say">Talk first, sort later.</p>
+    <p class="p-l">Most to-do apps want you to sort things while you're still thinking. Marginalia lets you just talk: you dictate, the words appear as you say them, and when you're done it reads the whole thing and suggests what to do with it.</p>
+  </div>
+</section>
+
+<section class="blk paper part wide" aria-labelledby="p2" data-reveal>
+  <div class="hd"><h2 class="caps sq" id="p2">Try the flow</h2><p class="p-l">Press the microphone: a thought comes in, the next steps come out.</p></div>
+  <figure class="sheet"><div class="demo">
+    <button id="dictate" class="mic" type="button"><i aria-hidden="true"></i><span class="mic-label">Start dictating</span></button><button id="reset-demo" class="reset p-s" type="button">Start over</button>
+    <blockquote id="transcript" aria-live="polite"></blockquote>
+    <p class="caption" id="seen" hidden>Seen in what you said</p>
+    <div class="suggestion" hidden><div><h3>Call mom<small>Event</small></h3><p>Tomorrow · 18:00 · About Sunday</p></div><button class="cell confirm" type="button">Add event</button></div>
+    <div class="suggestion" hidden><div><h3>Buy a lamp<small>Task</small></h3><p>Before the weekend · For the hallway</p></div><button class="cell confirm" type="button">Add task</button></div>
+    <p id="demo-status" class="caption" role="status">Press the microphone and listen in.</p>
+  </div><figcaption>A web illustration of the flow: the transcript and the suggestions are scripted, and no speech recognition or language model runs on this page.</figcaption></figure>
+</section>
+
+<section class="blk black part" aria-labelledby="p3" data-reveal>
+  <h2 class="caps sq" id="p3">On the phone</h2>
+  <div>
+    <p class="say">The intelligence stays on the phone.</p>
+    <p class="p-l">Apple's on-device Speech framework writes down what you say as you say it, and the language model built into Apple Intelligence turns the finished note into structured suggestions. Both ship with iOS, so there's no AI service to pay for, no account and no backend. Nothing lands in your calendar or reminders until you confirm it. Built with AI coding agents; in testing now.</p>
+  </div>
+</section>
+
+<section class="blk lamp" aria-label="Next">
+  <a class="next" href="sprintkit.html"><span class="p-s">Next · Case 09 of 09</span><strong>sprintkit: a team's process for a team of one</strong></a>
+  <div class="cells">
+    <a class="cell" href="mailto:haberhauer34@gmail.com?subject=Hello%20Florian">Email me</a>
+    <a class="cell" href="https://www.linkedin.com/in/florian-haberhauer-774868225" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+    <a class="cell fill" href="../Florian-Haberhauer-CV.pdf" download="Florian-Haberhauer-CV.pdf">Download CV</a>
+  </div>
+</section>
 </main>
-<footer class="foot"><div class="wrap"><span>© 2026 · Disclosure (§ 25 MedienG): Florian Haberhauer, Amstetten, Austria</span><nav aria-label="Footer"><a href="../index.html#work">All work</a><a href="../story.html">My story</a><a href="../privacy.html">Privacy</a></nav></div></footer>
+
+<footer>
+  <div><span class="p-s mute">Links</span><a href="../index.html#work">All work</a><a href="../index.html#path">Path</a><a href="../Florian-Haberhauer-CV.pdf" download="Florian-Haberhauer-CV.pdf">CV</a></div>
+  <div><span class="p-s mute">Follow</span><a href="https://www.linkedin.com/in/florian-haberhauer-774868225" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Haberhau" target="_blank" rel="noopener">GitHub</a></div>
+  <div><span class="p-s mute">Support</span><a href="../privacy.html">Privacy</a></div>
+  <p class="legal">Florian Haberhauer, Amstetten, Austria<br>© 2026 · <a href="../privacy.html#disclosure">Disclosure under § 25 MedienG</a></p>
+</footer>
+
+<script src="../js/case.js?v=1" defer></script>
 <script>
 // The dictation example: the words stream in while "listening", then the actionable phrases get marked and the
-// suggestions appear. Scripted, as the caption says. The Add buttons and their reset are handled by project.js.
+// suggestions appear. Scripted, as the caption says.
 (() => {
-  const parts = [['Call mom tomorrow at six', 'event'], [' about Sunday, and '], ['buy a lamp', 'task'], [' for the hallway before the weekend.']];
+  const parts = [['Call mom tomorrow at six', 1], [' about Sunday, and '], ['buy a lamp', 1], [' for the hallway before the weekend.']];
   const words = parts.flatMap(([text], p) => text.split(/(?<= )/).map(w => ({ w, p })));
-  const mic = document.querySelector('#dictate'), label = mic.querySelector('.mic-label'), out = document.querySelector('#transcript');
-  const seen = document.querySelector('#seen'), cards = [...document.querySelectorAll('.suggestion')], status = document.querySelector('#demo-status');
+  const $ = s => document.querySelector(s), mic = $('#dictate'), label = mic.querySelector('.mic-label'), out = $('#transcript');
+  const seen = $('#seen'), status = $('#demo-status'), cards = [...document.querySelectorAll('.suggestion')], confirms = [...document.querySelectorAll('.confirm')];
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let timers = [];
   const later = (fn, ms) => timers.push(setTimeout(fn, still ? 0 : ms));
-  const render = n => { out.innerHTML = parts.map(([, mark], p) => { const shown = words.slice(0, n).filter(x => x.p === p).map(x => x.w).join(''); return shown && mark ? `<mark class="${mark}">${shown}</mark>` : shown; }).join(''); };
-  function reset() {
-    timers.forEach(clearTimeout); timers = [];
-    out.innerHTML = ''; out.classList.remove('read'); seen.hidden = true; cards.forEach(c => { c.hidden = true; c.classList.remove('in'); });
-    mic.disabled = false; mic.classList.remove('on'); label.textContent = 'Start dictating'; status.textContent = 'Press the microphone and listen in.';
-  }
-  mic.addEventListener('click', () => {
+  const render = n => { out.innerHTML = parts.map(([, mark], p) => { const s = words.slice(0, n).filter(x => x.p === p).map(x => x.w).join(''); return s && mark ? `<mark>${s}</mark>` : s; }).join(''); };
+  confirms.forEach(b => { b.dataset.label = b.textContent; b.onclick = () => { b.textContent = 'Added'; b.disabled = true; status.textContent = `${confirms.filter(c => c.disabled).length} of 2 suggestions added in this example.`; }; });
+  mic.onclick = () => {
     mic.disabled = true; mic.classList.add('on'); label.textContent = 'Listening…'; status.textContent = '';
     words.forEach((_, i) => later(() => render(i + 1), 300 + i * 230));
     const end = 300 + words.length * 230 + 400;
@@ -72,9 +115,14 @@
     later(() => { out.classList.add('read'); seen.hidden = false; label.textContent = 'Done'; }, end + 900);
     cards.forEach((c, i) => later(() => { c.hidden = false; requestAnimationFrame(() => c.classList.add('in')); }, end + 1200 + i * 350));
     later(() => { status.textContent = 'You confirm each suggestion.'; }, end + 1900);
-  });
-  document.querySelector('#reset-demo').addEventListener('click', reset);
+  };
+  $('#reset-demo').onclick = () => {
+    timers.forEach(clearTimeout); timers = [];
+    out.innerHTML = ''; out.classList.remove('read'); seen.hidden = true; cards.forEach(c => { c.hidden = true; c.classList.remove('in'); });
+    confirms.forEach(b => { b.disabled = false; b.textContent = b.dataset.label; });
+    mic.disabled = false; mic.classList.remove('on'); label.textContent = 'Start dictating'; status.textContent = 'Press the microphone and listen in.';
+  };
 })();
 </script>
-<script src="../js/site.js?v=3" defer></script>
-</body></html>
+</body>
+</html>

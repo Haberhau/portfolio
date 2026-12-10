@@ -3,106 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Click &amp; collect lens attribution · Florian Haberhauer</title>
-<meta name="description" content="How CRM appointments, click &amp; collect orders, lab orders and net sales were linked into one attribution model, and what each system made difficult.">
-<link rel="canonical" href="https://haberhau.github.io/portfolio/projects/case-attribution.html">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://haberhau.github.io/portfolio/projects/case-attribution.html">
-<meta property="og:title" content="Click &amp; collect lens attribution · Florian Haberhauer">
-<meta property="og:description" content="How CRM appointments, click &amp; collect orders, lab orders and net sales were linked into one attribution model, and what each system made difficult.">
-<meta property="og:image" content="https://haberhau.github.io/portfolio/img/share.jpg?v=3">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Florian Haberhauer: I read the numbers, then I build the tool. Three figures (90% less manual reporting work, MSc GPA 9.23, 13,486 products scraped) beside a framed still of a drawn volleyball court with Florian as the one orange figure.">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#f4f1ea">
+<title>How many click & collect frames get our lenses? · Florian Haberhauer</title>
+<meta name="description" content="A click & collect lens attribution model: CRM appointments, order items, lab orders and net sales linked into one row per frame, with checks for how much of a match is noise.">
+<meta name="theme-color" content="#ffffff">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="preload" href="../fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/site.css?v=9">
-<link rel="stylesheet" href="process.css?v=8"><!-- the drawn diagrams and the process list -->
-<link rel="stylesheet" href="work.css?v=2">
+<link rel="canonical" href="https://haberhau.github.io/portfolio/projects/case-attribution.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://haberhau.github.io/portfolio/projects/case-attribution.html">
+<meta property="og:title" content="How many click & collect frames get our lenses?">
+<meta property="og:description" content="A click & collect lens attribution model: CRM appointments, order items, lab orders and net sales linked into one row per frame, with checks for how much of a match is noise.">
+<meta property="og:image" content="https://haberhau.github.io/portfolio/img/share.jpg?v=4">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Florian Haberhauer: I put data and AI to work.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/InterTight-Bold-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/base.css?v=1">
+<link rel="stylesheet" href="process.css?v=8"><!-- the drawn diagrams -->
+<link rel="stylesheet" href="../css/case.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="reading" aria-hidden="true"></div>
 
-<header class="nav" aria-label="Site">
-  <a class="mark" href="../index.html"><i aria-hidden="true"></i>Florian Haberhauer</a>
-  <nav class="links" aria-label="Main"><a href="../index.html#work" aria-current="page">Work</a><a href="../story.html">My story</a><a href="../index.html#cv">CV</a><a href="../index.html#contact">Contact</a></nav>
-  <a class="btn small" href="../Florian-Haberhauer-CV.pdf" target="_blank" rel="noopener">View CV<span class="sr-only"> (opens in a new tab)</span></a>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="panel" aria-label="Menu"><span></span><span></span></button>
+<header class="top" aria-label="Site">
+  <a class="logo sq" href="../index.html">Florian Haberhauer</a>
+  <nav aria-label="Main"><a href="../index.html#work" aria-current="page">Work</a><a href="../index.html#path">Path</a><a href="../index.html#contact">Contact</a><a href="../Florian-Haberhauer-CV.pdf" download="Florian-Haberhauer-CV.pdf">CV</a></nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="panel">Menu</button>
 </header>
 <nav class="panel" id="panel" aria-label="Menu">
-  <a href="../index.html#work">Work</a><a href="../story.html">My story</a><a href="../index.html#cv">CV</a><a href="../index.html#contact">Contact</a><a href="../Florian-Haberhauer-CV.pdf" target="_blank" rel="noopener">View CV<span class="sr-only"> (opens in a new tab)</span></a>
+  <a href="../index.html#work">Work</a><a href="../index.html#path">Path</a><a href="../index.html#contact">Contact</a>
+  <div class="meta p-s"><a href="../Florian-Haberhauer-CV.pdf" download="Florian-Haberhauer-CV.pdf">Download CV</a><a href="mailto:haberhauer34@gmail.com">Email</a><a href="https://www.linkedin.com/in/florian-haberhauer-774868225" target="_blank" rel="noopener">LinkedIn</a></div>
 </nav>
 
 <main id="main">
-  <div class="wrap crumbs"><a href="../index.html#work"><span aria-hidden="true">←</span> All work</a><span>Project 02 of 10</span></div>
-
-  <header class="wrap head">
-    <h1 class="heading-1 grad">How many click &amp; collect frames get our lenses?</h1>
-    <p class="meta">At work · Silhouette · Analysis · CRM, orders, lab data</p>
-    <p class="sub body-7">At Silhouette, customers can reserve up to three frames online and try them on at a local optician. Nobody tracked whether the frame they kept was then glazed with our own lenses. The answer sat in three systems that were never built to talk to each other. I linked CRM appointments, order items, lab orders and actual net sales into one attribution model, and built in checks for how much of any match was just noise.</p>
-    <p class="note"><b>Company-internal.</b> This page shows how I worked; the results stay inside.</p>
-  </header>
-
-  <div class="wrap">
-    <section class="part" data-reveal aria-labelledby="p1">
-      <h2 id="p1">The data</h2>
-      <div>
-        <p class="lead heading-5">Three systems, one row per frame.</p>
-        <p class="body body-3">Exports from three systems that were never built to talk to each other.</p>
-        <figure class="diagram"><div data-diagram="sources" role="img" aria-label="Appointments and orders from the CRM, lens orders from the lab system and net sales from the sales report all feed one row per ordered frame, which feeds a dashboard with one filter per market."></div></figure>
-      </div>
-    </section>
-    <section class="part" data-reveal aria-labelledby="p2">
-      <h2 id="p2">The matching window</h2>
-      <div>
-        <p class="lead heading-5">When could a lens order belong to a click &amp; collect?</p>
-        <p class="body body-3">The matching window around the appointment date.</p>
-        <figure class="diagram"><div data-diagram="window" role="img" aria-label="A timeline of days around the appointment date. Lens orders from two days before to five days after the appointment, for the same optician and the same frame, could belong to the click and collect order. Earlier or later ones cannot."></div></figure>
-      </div>
-    </section>
-    <section class="part" data-reveal aria-labelledby="p3">
-      <h2 id="p3">The process</h2>
-      <div>
-        <p class="lead heading-5">What the team did, what I did, and where each system made it hard.</p>
-        <figure class="diagram"><div class="legend"><span><i></i>Team</span><span><i class="me"></i>Me</span><span><i class="snag-key"></i>Snag in the data</span></div>
-      <ol class="process">
-        <li><span class="who">Team</span><div class="step"><b>The question</b><span>Of the click &amp; collect frames customers keep, how many are glazed with our lenses? Click &amp; collect was meant to bring lens sales too, but nobody could see whether it did.</span></div><div></div></li>
-        <li><span class="who me">Me</span><div class="step"><b>Pull four exports from three systems</b><span>Appointments and click &amp; collect orders from the CRM, lens orders from the lab system, net sales from the sales report.</span></div><p class="snag"><strong>CRM</strong>The appointment and the order are separate records, linked only by the order ID, and one order holds up to three frames.</p></li>
-        <li><span class="who me">Me</span><div class="step"><b>One row per ordered frame</b><span>Split every order into its frames, so each frame can be followed on its own. This is the unit everything else is counted in.</span></div><div></div></li>
-        <li><span class="who me">Me</span><div class="step"><b>Match lens orders to frames</b><span>Same optician, same frame, from two days before to five days after the appointment date the customer gave.</span></div><p class="snag"><strong>Lab system</strong>The lab doesn't record the frame the way the CRM does. I tested matching rules from the exact frame code down to model, color and size, model only, and the optician alone.</p></li>
-        <li><span class="who me">Me</span><div class="step"><b>Deduplicate</b><span>A lens order counts for one frame only: the one with the closest appointment.</span></div><div></div></li>
-        <li><span class="who me">Me</span><div class="step"><b>Check coverage</b><span>Count an order only if its whole matching window lies inside the lab data, and report the gaps instead of hiding them.</span></div><p class="snag"><strong>Lab system</strong>The lab data didn't cover every brand and period, which would have quietly pulled the answer down.</p></li>
-        <li><span class="who me">Me</span><div class="step"><b>Test against a baseline</b><span>How often do the same opticians order lenses in a random window? A match only means something if it beats that.</span></div><p class="snag"><strong>Opticians</strong>Opticians order lenses all the time, so a lens order near a try-on proves nothing on its own.</p></li>
-        <li><span class="who me">Me</span><div class="step"><b>Count kept frames from real net sales</b><span>Kept versus returned comes from the sales report, not from an assumed return rate.</span></div><p class="snag"><strong>Sales report</strong>Returns don't show on the order; they only appear in net sales per optician and frame.</p></li>
-        <li><span class="who me">Me</span><div class="step"><b>Build the pipeline and dashboard</b><span>A Python pipeline that rebuilds the model from fresh exports, and a Streamlit dashboard with one filter per market.</span></div><div></div></li>
-        <li><span class="who">Team</span><div class="step"><b>Review and fix the sources</b><span>We went through the findings together; the data gaps were named and the exports fixed.</span></div><div></div></li>
-      </ol></figure>
-      </div>
-    </section>
-    <section class="part" data-reveal aria-labelledby="p4">
-      <h2 id="p4">Tools</h2>
-      <div>
-        <div class="chips" aria-label="Tools"><span>Python</span><span>Streamlit</span><span>CRM exports</span><span>Lab system exports</span><span>Sales report</span></div>
-      </div>
-    </section>
-
-    <a class="nextp" href="case-rebuy.html"><small>Next · Project 03 of 10</small><strong>Rebuy &amp; retention</strong><span class="arrow" aria-hidden="true">→</span></a>
-
-    <section class="talk" aria-labelledby="talk-h">
-      <h2 class="heading-3" id="talk-h">Hiring for a data role? Let's talk.</h2>
-      <div class="actions"><a class="btn" href="mailto:haberhauer34@gmail.com?subject=Hello%20Florian">Email me</a><a class="btn ghost" href="../Florian-Haberhauer-CV.pdf" target="_blank" rel="noopener">View CV<span class="sr-only"> (opens in a new tab)</span></a></div>
-    </section>
+<header class="blk c-head">
+  <div class="c-row p-s"><a class="sq" href="../index.html#work">All work</a><span>Case 06 of 09</span></div>
+  <h1 class="c-title">How many click &amp; collect frames get our lenses?</h1>
+  <div class="c-foot">
+    <p class="p-l">At Silhouette, customers can reserve up to three frames online and try them on at a local optician. Nobody tracked whether the frame they kept was then glazed with our own lenses. I linked CRM appointments, order items, lab orders and actual net sales into one attribution model, and built in checks for how much of any match was just noise.</p>
+    <p class="p-s tools">At work · Silhouette<br><span class="mute">Python · Streamlit · CRM, lab and sales exports</span></p>
   </div>
+</header>
+
+<section class="blk lamp" aria-label="In numbers">
+  <dl class="c-facts"><div><dt>3</dt><dd class="p-l">systems that were never built to talk to each other</dd></div><div><dt>4</dt><dd class="p-l">exports pulled together</dd></div><div><dt>1 row</dt><dd class="p-l">per ordered frame, the unit everything is counted in</dd></div></dl>
+  <p class="c-note p-s">Company-internal. This page shows how I worked; the results stay inside.</p>
+</section>
+
+<section class="blk paper part wide" aria-labelledby="p1" data-reveal>
+  <div class="hd"><h2 class="caps sq" id="p1">The data</h2><p class="p-l">Three systems, one row per frame.</p></div>
+  <figure class="sheet"><div data-diagram="sources" role="img" aria-label="Appointments and orders from the CRM, lens orders from the lab system and net sales from the sales report all feed one row per ordered frame, which feeds a dashboard with one filter per market."></div></figure>
+</section>
+
+<section class="blk black part wide" aria-labelledby="p2" data-reveal>
+  <div class="hd"><h2 class="caps sq" id="p2">The matching window</h2><p class="p-l">When could a lens order belong to a click &amp; collect? Same optician, same frame, two days before to five days after the appointment.</p></div>
+  <figure class="sheet"><div data-diagram="window" role="img" aria-label="A timeline of days around the appointment date. Lens orders from two days before to five days after the appointment, for the same optician and the same frame, could belong to the click and collect order. Earlier or later ones cannot."></div></figure>
+</section>
+
+<section class="blk paper part wide" aria-labelledby="p3" data-reveal>
+  <div class="hd"><h2 class="caps sq" id="p3">The process</h2><p class="p-l">What the team did, what I did, and where each system made it hard.</p></div>
+  <figure class="sheet"><div class="legend"><span><i></i>Team</span><span><i class="me"></i>Me</span><span><i class="snag-key"></i>Snag in the data</span></div>
+  <ol class="process">
+    <li><span class="who">Team</span><div class="step"><b>The question</b><span>Of the click &amp; collect frames customers keep, how many are glazed with our lenses? Click &amp; collect was meant to bring lens sales too, but nobody could see whether it did.</span></div><div></div></li>
+    <li><span class="who me">Me</span><div class="step"><b>Pull four exports from three systems</b><span>Appointments and click &amp; collect orders from the CRM, lens orders from the lab system, net sales from the sales report.</span></div><p class="snag"><strong>CRM</strong>The appointment and the order are separate records, linked only by the order ID, and one order holds up to three frames.</p></li>
+    <li><span class="who me">Me</span><div class="step"><b>One row per ordered frame</b><span>Split every order into its frames, so each frame can be followed on its own. This is the unit everything else is counted in.</span></div><div></div></li>
+    <li><span class="who me">Me</span><div class="step"><b>Match lens orders to frames</b><span>Same optician, same frame, from two days before to five days after the appointment date the customer gave.</span></div><p class="snag"><strong>Lab system</strong>The lab doesn't record the frame the way the CRM does. I tested matching rules from the exact frame code down to model, color and size, model only, and the optician alone.</p></li>
+    <li><span class="who me">Me</span><div class="step"><b>Deduplicate</b><span>A lens order counts for one frame only: the one with the closest appointment.</span></div><div></div></li>
+    <li><span class="who me">Me</span><div class="step"><b>Check coverage</b><span>Count an order only if its whole matching window lies inside the lab data, and report the gaps instead of hiding them.</span></div><p class="snag"><strong>Lab system</strong>The lab data didn't cover every brand and period, which would have quietly pulled the answer down.</p></li>
+    <li><span class="who me">Me</span><div class="step"><b>Test against a baseline</b><span>How often do the same opticians order lenses in a random window? A match only means something if it beats that.</span></div><p class="snag"><strong>Opticians</strong>Opticians order lenses all the time, so a lens order near a try-on proves nothing on its own.</p></li>
+    <li><span class="who me">Me</span><div class="step"><b>Count kept frames from real net sales</b><span>Kept versus returned comes from the sales report, not from an assumed return rate.</span></div><p class="snag"><strong>Sales report</strong>Returns don't show on the order; they only appear in net sales per optician and frame.</p></li>
+    <li><span class="who me">Me</span><div class="step"><b>Build the pipeline and dashboard</b><span>A Python pipeline that rebuilds the model from fresh exports, and a Streamlit dashboard with one filter per market.</span></div><div></div></li>
+    <li><span class="who">Team</span><div class="step"><b>Review and fix the sources</b><span>We went through the findings together; the data gaps were named and the exports fixed.</span></div><div></div></li>
+  </ol></figure>
+</section>
+
+<section class="blk lamp" aria-label="Next">
+  <a class="next" href="thesis.html"><span class="p-s">Next · Case 07 of 09</span><strong>Shein and Temu split Spain's fashion market</strong></a>
+  <div class="cells">
+    <a class="cell" href="mailto:haberhauer34@gmail.com?subject=Hello%20Florian">Email me</a>
+    <a class="cell" href="https://www.linkedin.com/in/florian-haberhauer-774868225" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+    <a class="cell fill" href="../Florian-Haberhauer-CV.pdf" download="Florian-Haberhauer-CV.pdf">Download CV</a>
+  </div>
+</section>
 </main>
 
-<footer class="foot">
-  <div class="wrap"><span>© 2026 · Disclosure (§ 25 MedienG): Florian Haberhauer, Amstetten, Austria</span><nav aria-label="Footer"><a href="../index.html#work">All work</a><a href="../story.html">My story</a><a href="../privacy.html">Privacy</a></nav></div>
+<footer>
+  <div><span class="p-s mute">Links</span><a href="../index.html#work">All work</a><a href="../index.html#path">Path</a><a href="../Florian-Haberhauer-CV.pdf" download="Florian-Haberhauer-CV.pdf">CV</a></div>
+  <div><span class="p-s mute">Follow</span><a href="https://www.linkedin.com/in/florian-haberhauer-774868225" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Haberhau" target="_blank" rel="noopener">GitHub</a></div>
+  <div><span class="p-s mute">Support</span><a href="../privacy.html">Privacy</a></div>
+  <p class="legal">Florian Haberhauer, Amstetten, Austria<br>© 2026 · <a href="../privacy.html#disclosure">Disclosure under § 25 MedienG</a></p>
 </footer>
 
 <script src="diagrams.js?v=12" defer></script>
-<script src="../js/site.js?v=3" defer></script>
+<script src="../js/case.js?v=1" defer></script>
 </body>
 </html>

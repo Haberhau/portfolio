@@ -3,410 +3,468 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Florian Haberhauer · Data analyst</title>
-<meta name="description" content="Florian Haberhauer reads the numbers, then builds the tool: B2C reporting and CRM analytics at Silhouette, an MSc in Big Data from Barcelona, and apps built with AI coding tools.">
+<title>Florian Haberhauer · Data &amp; AI</title>
+<meta name="description" content="Florian Haberhauer: data analyst at Silhouette who owns B2C reporting and Salesforce Service Cloud, holds an MSc in Big Data & Analytics, and builds his own tools with AI.">
+<meta name="theme-color" content="#ffffff">
+<script>
+  // The room: with WebGL2 and motion allowed, the room plays in its own card beside the text (room.js). Otherwise a plain page.
+  (() => {
+    const h = document.documentElement; h.classList.add('js', 'look-flat');
+    let gl = false; try { gl = !!document.createElement('canvas').getContext('webgl2'); } catch {}
+    if (gl && !matchMedia('(prefers-reduced-motion: reduce)').matches) { h.classList.add('room'); setTimeout(() => h.classList.add('lit'), 3000); }
+  })();
+</script>
 <link rel="canonical" href="https://haberhau.github.io/portfolio/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#f4f1ea">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://haberhau.github.io/portfolio/">
-<meta property="og:title" content="Florian Haberhauer · Data analyst">
-<meta property="og:description" content="I read the numbers, then I build the tool. Data analyst in B2C reporting and CRM analytics who builds his own tools with AI. Projects, CV and contact.">
-<meta property="og:image" content="https://haberhau.github.io/portfolio/img/share.jpg?v=3">
+<meta property="og:title" content="Florian Haberhauer · Data &amp; AI">
+<meta property="og:description" content="I put data and AI to work: B2C reporting the business acts on, Salesforce Service Cloud, and the company's AI strategy at Silhouette. Cases, path and contact.">
+<meta property="og:image" content="https://haberhau.github.io/portfolio/img/share.jpg?v=4">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Florian Haberhauer: I read the numbers, then I build the tool. Three figures (90% less manual reporting work, MSc GPA 9.23, 13,486 products scraped) beside a framed still of a drawn volleyball court with Florian as the one orange figure.">
+<meta property="og:image:alt" content="Florian Haberhauer: I put data and AI to work.">
 <meta name="twitter:card" content="summary_large_image">
-<script>
-  // The journey moved to story.html; old links to it (#journey, ?nogl, ?still) go there.
-  if (location.hash === '#journey' || /[?&](nogl|still)\b/.test(location.search)) location.replace('story.html' + location.search);
-  document.documentElement.classList.add('js');
-</script>
-<link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<!-- Bump ?v= on the CSS and JS links whenever they change, so browsers don't keep running an old copy. -->
-<link rel="stylesheet" href="css/site.css?v=9">
+<link rel="preload" href="fonts/InterTight-Bold-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+<link rel="stylesheet" href="css/base.css?v=1">
 <style>
-  main { position: relative; }
+/* This page only: the hero, the readout, the cases, the table, the path and the room. The shared rules are in css/base.css. */
 
-  /* --- Hero ----------------------------------------------------------------------------------- */
-  .hero { padding: calc(var(--s-900) + var(--s-400)) 0 var(--s-900); }
-  .hero .wrap { display: grid; gap: var(--s-600); align-items: center; }
-  @media (min-width: 1024px) { .hero .wrap { grid-template-columns: minmax(0, 680px) minmax(0, 1fr); gap: var(--s-700); } .hero { min-height: 100svh; display: grid; align-items: center; } }
-  .hero h1 { max-width: 680px; }
-  .hero .sub { max-width: 680px; margin-top: var(--s-300); color: var(--muted); }
-  .hero .sub b { color: var(--ink); font-weight: 500; }
-  .hero .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-300); margin-top: var(--s-400); }
-  .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-300) var(--s-400); margin: var(--s-600) 0 0; padding: var(--s-300) 0 0; border-top: 1px solid var(--line); max-width: 680px; }
-  @media (min-width: 640px) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  .stats dt { font: 500 24px/32px var(--mono); letter-spacing: -.02em; }
-  .stats dd { margin: var(--s-50) 0 0; color: var(--muted); font-size: 14px; line-height: 20px; }
+/* --- hero: who, then the claim as big as the column takes, the word that matters on a block of lamp light --- */
+.hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; padding: calc(var(--top) + var(--pad)) var(--pad) var(--pad); }
+.big { font-size: 7rem; line-height: .84; letter-spacing: -.05em; }
+.big mark { background: var(--lamp); color: inherit; padding: 0 .05em; margin: 0 -.05em; mix-blend-mode: multiply; }   /* multiply: the block sits under the descenders of the line above, not over them */
+.then { margin-top: 1.5rem; color: var(--mute); }
+.hero-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 2.5rem; align-items: end; padding-top: 10px; border-top: 1px solid var(--dark); }
+.hero-foot .bio { max-width: 32em; }
 
-  /* The drawn monitor: the court draws itself, its orange baseline runs out of the screen and becomes the page's line */
-  .desk { position: relative; width: 100%; max-width: 560px; justify-self: center; }
-  .desk svg { width: 100%; height: auto; overflow: visible; }
-  .court path { fill: none; stroke: #77756d; stroke-width: 2.5; stroke-linecap: round; }
-  .court .base { stroke: var(--orange); stroke-width: 5; }
-  .court .net { stroke: #3e423f; stroke-width: 3; } .court .net.thin { stroke-width: 1; stroke-dasharray: 2 3; } .court .post { stroke: #3e423f; stroke-width: 4; }
-  .js .court path:not(.thin) { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .5s var(--ease) forwards; }
-  .court path:nth-child(2) { animation-delay: .1s; } .court path:nth-child(3) { animation-delay: .2s; } .court path:nth-child(4) { animation-delay: .3s; }
-  .court path:nth-child(5) { animation-delay: .4s; } .court path:nth-child(6) { animation-delay: .5s; } .court path:nth-child(8) { animation-delay: .6s; } .court path:nth-child(9) { animation-delay: .6s; }
-  .js .court .base { animation-delay: .95s; }   /* last, so the line runs out of the screen right after it */
-  @keyframes draw { to { stroke-dashoffset: 0; } }
-  /* The players: five white, Florian in orange; they appear once the court is drawn */
-  .fig circle, .fig rect { fill: #fbfaf6; stroke: #8a867b; stroke-width: 1.5; }
-  .fig.o circle, .fig.o rect { fill: var(--orange); stroke: var(--orange); }
-  .js .fig { opacity: 0; animation: fade .5s var(--ease) forwards; }
-  @keyframes fade { to { opacity: 1; } }
-  .desk figcaption { margin-top: var(--s-100); max-width: 76%; color: var(--muted); font-size: 15px; line-height: 22px; }   /* stays left of the line's drop */
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; border-top: 1px solid var(--fg); }
+.facts div { padding: 14px 0 26px; border-bottom: 1px solid var(--hair); }
+.facts dt { font-size: 4.44rem; line-height: .8; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.facts dd { margin-top: 12px; max-width: 18em; }
 
-  /* --- The line down the page ------------------------------------------------------------------- */
-  #spine { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 1; }
-  #spine .track { fill: none; stroke: var(--line); stroke-width: 2; }
-  #spine .drawn { fill: none; stroke: var(--orange); stroke-width: 3; stroke-linecap: round; }
-  #spine circle { fill: var(--bg); stroke: var(--line); stroke-width: 2; transition: fill .3s var(--ease), stroke .3s var(--ease), r .5s var(--ease); }
-  #spine circle.lit { fill: var(--orange); stroke: var(--orange); r: 6; }
-  .on-line { padding-left: var(--s-500); }
-  @media (min-width: 768px) { .on-line { padding-left: var(--s-700); } }
+/* what I do: three ruled rows */
+.do article { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 10px; padding: 14px 0 34px; border-top: 1px solid var(--fg); }
+.do article > div { display: grid; gap: 14px; justify-items: start; }
+.do .tags span + span::before { content: " · "; }
 
-  /* --- Sections ------------------------------------------------------------------------------ */
-  .section { padding: var(--s-900) 0; }
-  .section-head { max-width: 680px; margin-bottom: var(--s-600); }
-  .section-head p { margin-top: var(--s-200); color: var(--muted); }
-  .kicker { font: 500 12px/16px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--orange-text); margin-bottom: var(--s-200); }
+/* work: the cases, each a record */
+.case + .case { margin-top: 7.5rem; }
+.case .meta { display: flex; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--fg); }
+.case h3 { margin-top: 1.5rem; }
+.case .lede { margin-top: 1.25rem; max-width: 34em; }
+.steps { counter-reset: s; margin-top: 2.5rem; border-top: 1px solid var(--fg); }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 10px; padding: 14px 0 16px; border-bottom: 1px solid var(--hair); font-size: 1.125rem; line-height: 1.35; }
+.steps li::before { content: counter(s, decimal-leading-zero); font-size: .875rem; line-height: 1.4; }
+.steps span { color: var(--mute); }
+.steps b { color: var(--fg); }
+.stack { margin-top: 2rem; padding-top: 12px; border-top: 1px solid var(--fg); }
+.foot { margin-top: 2.5rem; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; align-items: end; }
+.price b { display: block; font-size: 4.44rem; line-height: .8; letter-spacing: -.05em; }
+.price span, .price s { display: block; margin-top: 10px; }
+.stage { margin: 2.5rem 0 0; }
+.stage figcaption { margin-top: 10px; }
+.stage svg { background: var(--light); padding: 12px; }
+.phones { display: flex; gap: 10px; }
+.phones img { width: calc(50% - 5px); max-width: 240px; border-radius: var(--soft); }
+.js .draw .ln { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.js .draw.in .ln { animation: draw 1.6s var(--ease) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.js .draw .pop { opacity: 0; transition: opacity .6s var(--ease) 1s; }
+.js .draw.in .pop { opacity: 1; }
 
-  /* Projects: grouped rows (the live grouping and order), each with a number, its finding and a line drawing */
-  .group + .group { margin-top: var(--s-600); }
-  .group h3 { font: 500 12px/16px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-bottom: var(--s-100); border-bottom: 1px solid var(--line); }
-  .rows { list-style: none; margin: 0; padding: 0; }
-  .rows a { display: grid; grid-template-columns: var(--s-500) minmax(0, 15rem) minmax(0, 1fr) 7rem 120px; gap: var(--s-100) var(--s-300); align-items: center;
-            padding: var(--s-300) var(--s-100) var(--s-300) 0; border-bottom: 1px solid var(--line); text-decoration: none; position: relative;
-            transition: background-color .3s var(--ease), transform .3s var(--ease); }
-  .rows a:hover { background: var(--surface); }
-  .rows a:active { transform: translateY(1px); }
-  .rows .n { font: 400 12px/16px var(--mono); color: var(--faint); padding-left: var(--s-75); }
-  .rows .t b { display: block; font-size: 18px; line-height: 28px; font-weight: 500; }
-  .rows .t small { display: block; font-size: 14px; line-height: 20px; color: var(--muted); }
-  .rows .f { color: var(--muted); font-size: 16px; line-height: 24px; }
-  .rows .f .arrow { color: var(--orange-text); }
-  .rows .k { font: 500 20px/28px var(--mono); letter-spacing: -.02em; text-align: right; }
-  .rows .k small { display: block; font: 400 12px/16px var(--font); color: var(--muted); letter-spacing: 0; }
-  .rows .k .todo { font-size: 12px; }
-  .doodle { width: 120px; height: 48px; overflow: visible; }
-  .doodle * { fill: none; stroke: #8a867b; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-  .doodle .o { stroke: var(--orange); stroke-width: 2.5; }
-  .doodle .of { fill: var(--orange); stroke: none; }
-  .doodle .if { fill: #8a867b; stroke: none; }
-  .js .doodle path, .js .doodle line, .js .doodle polyline { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s var(--ease) .2s; }
-  .js .in .doodle path, .js .in .doodle line, .js .in .doodle polyline { stroke-dashoffset: 0; }
-  .doodle .dash { stroke-dasharray: 3 4 !important; stroke-dashoffset: 0 !important; }
-  @media (max-width: 1023px) {
-    .rows a { grid-template-columns: var(--s-400) minmax(0, 1fr) auto; grid-template-areas: "n t k" "n f f" "n d d"; }
-    .rows .n { grid-area: n; align-self: start; padding-top: var(--s-50); padding-left: 0; } .rows .t { grid-area: t; } .rows .f { grid-area: f; } .rows .k { grid-area: k; align-self: start; } .rows .doodle { grid-area: d; }
-  }
-  @media (max-width: 639px) {   /* phones: no line drawings, so the list stays short */
-    .rows a { grid-template-areas: "n t k" "n f f"; }
-    .rows .doodle { display: none; }
-  }
+/* more work: the tour-dates table */
+.thead, .item { display: grid; grid-template-columns: 3rem 7.5rem minmax(0, 1fr) 7rem; gap: 10px; }
+.item .id { font-size: .875rem; line-height: 1.4; }
+.thead { padding-bottom: 8px; border-bottom: 1px solid var(--fg); }
+.item { padding: 16px 0 20px; border-bottom: 1px solid var(--fg); transition: background-color .25s var(--ease); }
+.item .n { font-size: 2.2rem; line-height: .85; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.item .n span { display: block; margin-top: 8px; font-size: .875rem; line-height: 1.1; letter-spacing: -.02em; text-transform: uppercase; }
+.item b { display: block; font-size: 1.5rem; line-height: .95; letter-spacing: -.02em; align-self: start; }
+.item p { margin-top: 8px; font-size: 1.125rem; line-height: 1.35; }
+.item .kind { text-align: right; font-size: .875rem; text-transform: uppercase; }
+.item:hover { color: inherit; background: var(--lamp); }
 
-  /* Tagline reveal (B11): word by word, from muted to full ink */
-  .tagline { padding: var(--s-900) 0; }
-  .tagline p { max-width: 900px; }
-  .tagline .w { color: var(--faint); transition: color .5s var(--ease); }   /* faint passes AA, so unread words stay legible */
-  .tagline .w.on { color: var(--ink); }
-  .tagline .w.accent.on { color: var(--orange-text); }
+/* the path: the black block, like the video archive */
+.steps-up { border-top: 1px solid var(--fg); }
+.steps-up li { display: grid; gap: 10px; padding: 14px 0 30px; border-bottom: 1px solid var(--hair); }
+.steps-up h3 { font-size: 3rem; line-height: .9; letter-spacing: -.02em; }
+.steps-up p { font-size: 1.125rem; line-height: 1.35; }
+.steps-up .role { color: var(--mute); }
+.steps-up li > div { display: grid; gap: 12px; }
+.count { display: none; }
+.story .spots, .story .chapters, .story .hint, .story .progress, .story .pop-card { display: none; }
+.skills { border-top: 1px solid var(--fg); }
+.skills div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 10px; padding: 14px 0 16px; border-bottom: 1px solid var(--hair); }
 
-  /* Story teaser: a framed still from the journey */
-  .story { display: grid; gap: var(--s-400); align-items: center; }
-  @media (min-width: 1024px) { .story { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-700); } }
-  .bezel { display: block; padding: var(--s-75); border-radius: var(--r-xl); background: #282b27; text-decoration: none; transition: transform .5s var(--ease); }
-  .bezel:hover { transform: translateY(calc(var(--s-50) * -1)); }
-  .bezel img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--s-50); }   /* nested radius: 12 − 8 = 4 */
-  .story p { margin-top: var(--s-200); color: var(--muted); }
-  .story .actions { display: flex; flex-wrap: wrap; gap: var(--s-200); align-items: center; margin-top: var(--s-400); }
+/* contact: the newsletter block */
+.close h2 span { color: var(--mute); }
+.email { display: inline-block; margin-top: 2.5rem; word-break: break-word; }
+.cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 5rem; }
+.cells > * + * { border-left: 0; }
+.close .row { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; }
+.status { min-height: 1em; }
+@media (prefers-reduced-motion: reduce) { .js [data-reveal] { opacity: 1; translate: none; transition: none; } .js .draw .ln { stroke-dashoffset: 0; animation: none !important; } .js .draw .pop { opacity: 1; } }
 
-  /* CV: one timeline on the line, work and study together */
-  .cv { list-style: none; margin: 0; padding: 0; max-width: 820px; }
-  .cv li { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: var(--s-50) var(--s-300); padding: var(--s-300) 0; border-bottom: 1px solid var(--line); }
-  .cv li:first-child { border-top: 1px solid var(--line); }
-  .cv time { font: 400 14px/24px var(--mono); color: var(--muted); }
-  .cv b { display: block; font-size: 18px; line-height: 28px; font-weight: 500; }
-  .cv span { color: var(--muted); }
-  .cv .tag { display: inline-block; margin-left: var(--s-75); font: 500 12px/16px var(--mono); color: var(--faint); vertical-align: 2px; }
-  @media (max-width: 640px) { .cv li { grid-template-columns: minmax(0, 1fr); } }
-  .skills { max-width: 820px; margin: var(--s-400) 0 0; display: grid; gap: var(--s-200); }
-  .skills div { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: var(--s-50) var(--s-300); }
-  .skills dt { font: 500 12px/24px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
-  .skills dd { margin: 0; color: var(--muted); }
-  @media (max-width: 640px) { .skills div { grid-template-columns: minmax(0, 1fr); } }
-  .after-cv { margin-top: var(--s-400); }
+/* --- the room as a media card -------------------------------------------------------------------------------
+   Wide screens: the page script moves the card (full screen, then the gap in the name, then the right half).
+   The text column is the left half; every block's colour runs on under the card. */
+.plate { display: none; }
+.room .plate { display: block; position: fixed; z-index: 4; margin: 0; left: 10px; top: 10px; width: calc(100vw - 20px); height: calc(100vh - 20px); overflow: hidden; background: #0d0806;
+  transition: left 1.5s var(--ease), top 1.5s var(--ease), width 1.5s var(--ease), height 1.5s var(--ease), color .6s var(--ease); }
+/* lit: no box any more. The right column from the bar to the bottom; room.js paints its background in the block's colour */
+.room.lit .plate { left: 50vw; top: var(--top); width: 50vw; height: calc(100vh - var(--top)); background: none; }
+.room #room { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.room #room:active { cursor: grabbing; }
+.room .plate figcaption { position: absolute; left: 10px; right: 10px; top: 14px; display: flex; gap: 14px; pointer-events: none; opacity: 0; transition: opacity .4s var(--ease); }
+.room .plate figcaption span:first-child::before { content: ""; display: inline-block; width: .62em; height: .62em; margin-right: .35em; background: currentColor; }
+.room.lit .plate figcaption { opacity: 1; transition-delay: 1.5s; }
+.room main, .room footer { width: 50vw; }
+.room .blk:not(.hero) { box-shadow: 50vw 0 0 var(--bg); }
+.room .hd { grid-template-columns: 1fr; }
+.room .hd p:not(.caps) { grid-column: 1; }
+.room footer { box-shadow: 50vw 0 0 var(--light); }
 
-  /* Contact */
-  .contact .email { display: inline-block; margin-top: var(--s-300); font-size: 36px; line-height: 40px; font-weight: 600; letter-spacing: -.02em; text-decoration: none; word-break: break-word; }
-  .contact .email:hover { color: var(--orange-text); }
-  @media (max-width: 767px) { .contact .email { font-size: 24px; line-height: 32px; } }
-  .contact .actions { display: flex; flex-wrap: wrap; gap: var(--s-100); align-items: center; margin-top: var(--s-300); }
-  .contact .status { margin-top: var(--s-100); color: var(--muted); font-size: 14px; line-height: 20px; min-height: 20px; }
+/* the opening: the dark card fills the screen, the lamp clicks on, the card moves to the right half and the page comes up */
+.room .hero > *, .room .top { opacity: 0; transition: opacity 1s var(--ease); }
+.room.lit .hero > * { opacity: 1; transition-delay: .4s; }
+.room.lit .top { opacity: 1; transition-delay: .9s; }
+
+/* room between the stations, so the figure has time to act each one out */
+.room .case + .case { margin-top: 22vh; }
+.room .stage:has(svg) { display: none; }
+.room .close { min-height: 100vh; }
+
+/* the path, pinned: years along the top, the big counter, the step at the foot, hotspots on the figure */
+.room .story { height: 680vh; margin: 0 calc(-1 * var(--pad)); }
+.room .story .sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; padding: 0 var(--pad); }
+.room .story .chapters { display: flex; flex-wrap: wrap; gap: 6px 22px; position: absolute; top: calc(var(--top) + var(--band) + 14px); left: var(--pad); right: var(--pad); }
+.chapters button { padding: 4px 0; border: 0; background: none; color: var(--mute); font: 700 .875rem "Inter Tight", Arial, sans-serif; letter-spacing: -.02em; text-transform: uppercase; cursor: pointer; }
+.chapters button:hover, .chapters button[aria-current] { color: var(--fg); }
+.room .story .progress { display: block; position: absolute; top: calc(var(--top) + var(--band) + 46px); left: var(--pad); right: var(--pad); height: 1px; background: var(--hair); }
+.progress i { display: block; height: 100%; background: var(--fg); transform-origin: left; transform: scaleX(0); }
+.room .count { display: block; position: absolute; left: var(--pad); top: calc(var(--top) + var(--band) + 76px); color: var(--fg); font-variant-numeric: tabular-nums; }
+.room .story .steps-up { position: absolute; left: var(--pad); right: var(--pad); bottom: 52px; height: 0; border: 0; }
+.room .story .steps-up li { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 0 0; border: 0; border-top: 1px solid var(--fg); background: var(--bg);
+  opacity: var(--o, 0); transform: translateY(calc((1 - var(--o, 0)) * 16px)); pointer-events: none; }
+.room .story .steps-up li.on { pointer-events: auto; }
+.room .story .hint { display: block; position: absolute; left: var(--pad); bottom: 18px; color: var(--mute); }
+.room .story .spots { display: block; position: fixed; inset: 0; z-index: 6; pointer-events: none; }
+.spot { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .3s var(--ease); }
+.spot.on { opacity: 1; pointer-events: auto; }
+.spot::before { content: ""; position: absolute; inset: 15px; border-radius: 100em; background: var(--yellow); box-shadow: 0 0 0 2px var(--dark); }
+.spot::after { content: ""; position: absolute; inset: 8px; border-radius: 100em; border: 2px solid var(--yellow); animation: ping 1.8s var(--ease) infinite; }
+@keyframes ping { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+.room .story .pop-card:not([hidden]) { display: block; position: fixed; z-index: 7; width: min(320px, calc(100vw - 20px)); padding: 12px 12px 16px; background: var(--light); color: var(--dark); border: 1px solid var(--dark); }
+.pop-card b { display: block; padding-right: 30px; font-size: 1.5rem; line-height: .9; letter-spacing: -.02em; text-transform: uppercase; }
+.pop-card p { margin-top: 10px; font-size: 1.125rem; line-height: 1.35; }
+.pop-card a { display: inline-block; margin-top: 12px; text-transform: uppercase; }
+.pop-card a::after { content: "\2002→"; }
+.pop-card .x { position: absolute; top: 4px; right: 4px; width: 32px; height: 32px; border: 0; background: none; font: 700 20px "Inter Tight", Arial, sans-serif; cursor: pointer; color: var(--dark); }
+@media (prefers-reduced-motion: reduce) { .spot::after { animation: none; } }
+
+/* Phones and portrait screens: the card is a band under the bar from the start; the text scrolls up beneath it */
+@media (max-width: 999px), (max-aspect-ratio: 5/4) {
+  .big { font-size: 3.7rem; }
+  .hero-foot { grid-template-columns: 1fr; }
+  .facts dt, .price b { font-size: 3.2rem; }
+  .foot { grid-template-columns: 1fr 1fr; }
+  .foot .cell { grid-column: 1 / -1; }
+  .thead, .item { grid-template-columns: 2.4rem 5.6rem minmax(0, 1fr); }
+  .item .n { font-size: 1.55rem; }
+  .thead span:last-child, .item .kind { display: none; }
+  .skills div { grid-template-columns: 1fr; gap: 6px; }
+  .cells { grid-template-columns: 1fr; }
+  .cells > * + * { border-left: 1px solid currentColor; border-top: 0; }
+  .room { --band: 34svh; }
+  .room body::before { content: ""; position: fixed; inset: 0 0 auto; height: calc(var(--top) + var(--band) + 20px); background: var(--strip, var(--light)); z-index: 3; transition: background-color .6s var(--ease); }
+  .room .plate, .room.lit .plate { top: var(--top); left: 0; width: 100vw; height: calc(var(--band) + 10px); transition: color .6s var(--ease); }
+  .room .plate figcaption { display: none; }
+  .room main, .room footer { width: auto; }
+  .room main { padding-top: calc(var(--band) + 20px); }
+  .room .blk:not(.hero), .room footer { box-shadow: none; }
+  .room .hero { min-height: calc(100svh - var(--band) - 20px); padding-top: calc(var(--top) + 16px); gap: 28px; }
+  .room .case + .case { margin-top: 12vh; }
+  .room .story .hint { display: none; }
+  .room .story .chapters { top: calc(var(--top) + var(--band) + 30px); }
+  .room .story .progress { top: calc(var(--top) + var(--band) + 60px); }
+  .room .count { font-size: 6rem; top: calc(var(--top) + var(--band) + 80px); }
+  .room .story .steps-up h3 { font-size: 1.9rem; }
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
+<figure class="plate" aria-hidden="true"><canvas id="room"></canvas><figcaption class="p-s"><span id="fignum">Fig. 01</span><span id="figcap">The desk, most evenings. The screen shows code.</span></figcaption></figure>
 
-<header class="nav" aria-label="Site">
-  <a class="mark" href="#top"><i aria-hidden="true"></i>Florian Haberhauer</a>
-  <nav class="links" aria-label="Main"><a href="#work" data-nav="work">Work</a><a href="story.html">My story</a><a href="#cv" data-nav="cv">CV</a><a href="#contact" data-nav="contact">Contact</a></nav>
-  <a class="btn small" href="Florian-Haberhauer-CV.pdf" target="_blank" rel="noopener">View CV<span class="sr-only"> (opens in a new tab)</span></a>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="panel" aria-label="Menu"><span></span><span></span></button>
+<header class="top" aria-label="Site">
+  <a class="logo sq" href="#top">Florian Haberhauer</a>
+  <nav aria-label="Main"><a href="#do" data-nav="do">What I do</a><a href="#work" data-nav="work">Work</a><a href="#path" data-nav="path">Path</a><a href="#contact" data-nav="contact">Contact</a><a href="Florian-Haberhauer-CV.pdf" download="Florian-Haberhauer-CV.pdf">CV</a></nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="panel">Menu</button>
 </header>
 <nav class="panel" id="panel" aria-label="Menu">
-  <a href="#work">Work</a><a href="story.html">My story</a><a href="#cv">CV</a><a href="#contact">Contact</a><a href="Florian-Haberhauer-CV.pdf" target="_blank" rel="noopener">View CV<span class="sr-only"> (opens in a new tab)</span></a>
+  <a href="#do">What I do</a><a href="#work">Work</a><a href="#path">Path</a><a href="#contact">Contact</a>
+  <div class="meta p-s"><a href="Florian-Haberhauer-CV.pdf" download="Florian-Haberhauer-CV.pdf">Download CV</a><a href="mailto:haberhauer34@gmail.com">Email</a><a href="https://www.linkedin.com/in/florian-haberhauer-774868225" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Haberhau" target="_blank" rel="noopener">GitHub</a></div>
 </nav>
 
 <main id="top">
-<svg id="spine" aria-hidden="true"><path class="track"/><path class="drawn"/><g class="dots"></g></svg>
+<section class="blk hero" aria-labelledby="hero-h" data-fig="The desk, most evenings.">
+  <p class="caps sq">Data &amp; AI · Austria</p>
+  <div>
+    <h1 class="big" id="hero-h">I put data and AI to <mark>work.</mark></h1>
+    <p class="h-l then">Reporting the business acts on. AI the teams can use.</p>
+  </div>
+  <div class="hero-foot">
+    <p class="p-l bio">Data analyst at Silhouette. I own the B2C reporting and Service Cloud, and I co-wrote the company's AI strategy.</p>
+    <a class="p-s tl" href="Florian-Haberhauer-CV.pdf" download="Florian-Haberhauer-CV.pdf">Download CV</a>
+  </div>
+</section>
 
-<section class="hero" aria-labelledby="hero-h">
-  <div class="wrap">
-    <div>
-      <h1 class="heading-1 grad" id="hero-h">I read the numbers,<br>then I build the tool</h1>
-      <p class="sub body-7"><b>Florian Haberhauer, data analyst at Silhouette, a global luxury eyewear company.</b> Three years of B2C reporting and CRM analytics, an MSc in Big Data from Barcelona, and apps I build with AI coding tools.</p>
-      <div class="actions">
-        <a class="btn" href="Florian-Haberhauer-CV.pdf" target="_blank" rel="noopener">View CV <span class="mono" aria-hidden="true">PDF</span><span class="sr-only"> (opens in a new tab)</span></a>
-        <a class="link" href="#work">See the work <span class="arrow" aria-hidden="true">→</span></a>
-      </div>
-      <dl class="stats">
-        <div><dt>−90%</dt><dd>manual reporting work after I automated it</dd></div>
-        <div><dt>9.23</dt><dd>out of 10, MSc Big Data &amp; Analytics</dd></div>
-        <div><dt>13,486</dt><dd>products scraped for the thesis</dd></div>
-        <div><dt>2</dt><dd>iOS apps in testing, built with AI</dd></div>
-      </dl>
+<section class="blk lamp" aria-label="In numbers">
+  <div class="hd"><p class="caps sq">In numbers</p></div>
+  <dl class="facts">
+    <div><dt>12 mo</dt><dd class="p-l">intern to data analyst</dd></div>
+    <div><dt>−90%</dt><dd class="p-l">manual reporting work</dd></div>
+    <div><dt>−30%</dt><dd class="p-l">developer hours, via CRM automations</dd></div>
+    <div><dt>9.23</dt><dd class="p-l">MSc grade, while working 25 h a week</dd></div>
+  </dl>
+</section>
+
+<section class="blk" id="do" aria-labelledby="do-h" data-fig="The same desk, from the side.">
+  <div class="hd" data-reveal><h2 class="caps sq" id="do-h">What I do</h2></div>
+  <div class="do" data-reveal data-t="1">
+    <article><p class="p-s">01</p><div>
+      <h3 class="caps">Data that ends in a decision</h3>
+      <p class="p-l">I own the B2C sales and marketing reporting, end to end, since I was an intern. Dashboards in CRM Analytics and Looker Studio, analyses like customer rebuy built as reusable SQL.</p>
+      <a class="p-s tl" href="#case-reporting">Reporting automation</a>
+    </div></article>
+    <article><p class="p-s">02</p><div>
+      <h3 class="caps">Systems that run without me</h3>
+      <p class="p-l">I'm responsible for Salesforce Service Cloud in B2C customer service, and I build the automations in Marketing Cloud, n8n and Power Automate.</p>
+      <a class="p-s tl" href="#case-salesforce">Salesforce for B2C</a>
+    </div></article>
+    <article><p class="p-s">03</p><div>
+      <h3 class="caps">AI strategy inside the business</h3>
+      <p class="p-l">Together with a colleague I wrote Silhouette's AI strategy and AI framework: tools tested, prices and budget, license rules, and the plan to move from shadow AI to one central tool.</p>
+      <a class="p-s tl" href="#case-ai">AI strategy</a>
+    </div></article>
+    <article><p class="p-s">04</p><div>
+      <h3 class="caps">Building with AI</h3>
+      <p class="p-l">Outside work I build with AI coding agents: two iOS apps in testing and an open-source Claude Code plugin. One of the apps, Marginalia, runs its AI entirely on the phone.</p>
+      <a class="p-s tl" href="#case-porchlight">Porchlight</a>
+    </div></article>
+  </div>
+</section>
+
+<section class="blk paper" id="work" aria-labelledby="work-h">
+  <div class="hd" data-reveal><h2 class="caps sq" id="work-h">Selected work</h2></div>
+
+  <article class="case" data-t="2" id="case-reporting" aria-labelledby="c1" data-reveal data-fig="The spreadsheets go into the screen.">
+    <p class="meta p-s"><span>At work · Silhouette</span><span class="mute">Data analyst</span></p>
+    <h3 class="h-l" id="c1">From inbox to dashboard, automated</h3>
+    <p class="lede p-l">Emailed spreadsheets, copied by hand every week. Now they refresh themselves, daily.</p>
+    <p class="stack p-s">Power Automate → Python → Looker Studio</p>
+    <div class="foot">
+      <div class="price"><b>−90%</b><span class="p-s">manual work</span></div>
+      <div class="price"><b>Daily</b><s class="p-s mute">weekly, by hand</s></div>
+      <a class="cell" href="projects/reporting.html">Read the case</a>
     </div>
-    <figure class="desk">
-      <svg viewBox="0 0 520 400" role="img" aria-label="A drawn desk with a monitor. On the screen a volleyball court draws itself, with its net, five white players and one orange player: Florian. The orange baseline runs out of the monitor and becomes the line down this page.">
-        <rect x="0" y="352" width="520" height="10" rx="4" fill="#c4ac8a"/>
-        <rect x="24" y="362" width="8" height="38" fill="#989b96"/><rect x="488" y="362" width="8" height="38" fill="#989b96"/>
-        <rect x="200" y="338" width="120" height="14" rx="4" fill="#989b96"/><rect x="250" y="268" width="20" height="72" fill="#989b96"/>
-        <rect x="40" y="40" width="440" height="252" rx="12" fill="#3e423f"/>
-        <rect x="52" y="52" width="416" height="228" rx="4" fill="#e8e3d6"/>
-        <g class="court">
-          <path pathLength="1" d="M80 76 H440"/><path pathLength="1" d="M440 76 V256"/><path pathLength="1" d="M80 256 V76"/>
-          <path pathLength="1" d="M197 76 V256"/><path pathLength="1" d="M323 76 V256"/>
-          <path pathLength="1" class="net" d="M260 70 V262"/><path pathLength="1" class="net thin" d="M254 70 V262"/>
-          <path pathLength="1" class="post" d="M257 64 V70"/><path pathLength="1" class="post" d="M257 262 V268"/>
-          <path pathLength="1" class="base" d="M80 256 H440"/>
+    <figure class="stage">
+      <svg class="flow draw" viewBox="0 0 480 360" aria-label="Diagram: five email attachments flow into one automated step, which feeds one dashboard." role="img">
+        <g fill="none" stroke-width="1.5">
+          <g stroke="#999"><rect x="28" y="48" width="64" height="40"/><rect x="28" y="108" width="64" height="40"/><rect x="28" y="168" width="64" height="40"/><rect x="28" y="228" width="64" height="40"/><rect x="28" y="288" width="64" height="40"/></g>
+          <g stroke="#999"><path d="M40 60l20 12 20-12"/><path d="M40 120l20 12 20-12"/><path d="M40 180l20 12 20-12"/><path d="M40 240l20 12 20-12"/><path d="M40 300l20 12 20-12"/></g>
+          <g stroke="#000" stroke-width="2"><path class="ln" pathLength="1" d="M92 68C150 68 150 188 196 188"/><path class="ln" pathLength="1" d="M92 128C150 128 150 188 196 188"/><path class="ln" pathLength="1" d="M92 188H196"/><path class="ln" pathLength="1" d="M92 248C150 248 150 188 196 188"/><path class="ln" pathLength="1" d="M92 308C150 308 150 188 196 188"/><path class="ln" pathLength="1" d="M264 188H316"/></g>
+          <rect x="196" y="156" width="68" height="64" fill="#000" stroke="none" class="pop"/>
+          <path d="M216 188l8 8 16-16" stroke="#fff" stroke-width="2.5" class="pop"/>
+          <rect x="316" y="104" width="140" height="168" fill="#fff" stroke="#000"/>
+          <g class="pop"><rect x="332" y="124" width="48" height="8" fill="#000" stroke="none"/><path d="M332 220l22-20 18 10 22-34 22 14 18-26" stroke="#e0a800" stroke-width="2.5"/><g fill="#000" stroke="none"><rect x="332" y="236" width="14" height="20"/><rect x="352" y="228" width="14" height="28"/><rect x="372" y="240" width="14" height="16"/><rect x="392" y="232" width="14" height="24"/><rect x="412" y="224" width="14" height="32"/></g></g>
         </g>
-        <g class="fig" style="animation-delay: 1.3s"><circle cx="130" cy="115" r="5.5"/><rect x="125" y="121" width="10" height="15" rx="4"/></g>
-        <g class="fig" style="animation-delay: 1.4s"><circle cx="160" cy="190" r="5.5"/><rect x="155" y="196" width="10" height="15" rx="4"/></g>
-        <g class="fig o" style="animation-delay: 1.15s"><circle cx="225" cy="150" r="5.5"/><rect x="220" y="156" width="10" height="15" rx="4"/></g>
-        <g class="fig" style="animation-delay: 1.4s"><circle cx="300" cy="105" r="5.5"/><rect x="295" y="111" width="10" height="15" rx="4"/></g>
-        <g class="fig" style="animation-delay: 1.1s"><circle cx="350" cy="175" r="5.5"/><rect x="345" y="181" width="10" height="15" rx="4"/></g>
-        <g class="fig" style="animation-delay: 1.25s"><circle cx="395" cy="125" r="5.5"/><rect x="390" y="131" width="10" height="15" rx="4"/></g>
-        <circle id="lineStart" cx="440" cy="256" r="1" fill="none"/>
       </svg>
-      <figcaption>My story started on a volleyball court. <a class="link" href="story.html">Watch how it developed</a></figcaption>
+      <figcaption class="p-s">Many emails in, one automated step, the dashboards out.</figcaption>
     </figure>
-  </div>
-</section>
+  </article>
 
-<section class="section" id="work" aria-labelledby="work-h">
-  <div class="wrap on-line">
-    <div class="section-head" data-reveal>
-      <h2 class="heading-2" id="work-h">The question, the tool, and what changed</h2>
-      <p class="body-7">Ten projects from work, my master's and my evenings. Work projects are company-internal: the methods are real, the internal results stay inside.</p>
+  <article class="case" data-t="3" id="case-salesforce" aria-labelledby="c2" data-reveal data-fig="The red cloud is mine.">
+    <p class="meta p-s"><span>At work · Silhouette</span><span class="mute">Salesforce</span></p>
+    <h3 class="h-l" id="c2">From intern on the project to owner of the system</h3>
+    <p class="lede p-l">Took over Service Cloud as an intern, owner since 2024. The Marketing Cloud automations I build in-house.</p>
+    <p class="stack p-s">Service Cloud · Marketing Cloud · AMPscript · SQL</p>
+    <div class="foot">
+      <div class="price"><b>−30%</b><span class="p-s">developer hours</span></div>
+      <div class="price"><b>Owner</b><span class="p-s">Service Cloud, B2C</span></div>
+      <a class="cell" href="projects/salesforce-rollout.html">Read the case</a>
     </div>
+    <figure class="stage">
+      <svg class="flow draw" viewBox="0 0 480 360" role="img" aria-label="Diagram: Service Cloud and Marketing Cloud inside one Salesforce ecosystem, coordinated with IT and customer service. The parts Florian owns are in yellow.">
+        <g fill="none" stroke-width="1.5" font-family="Inter Tight, Arial, sans-serif" font-weight="700" font-size="12">
+          <rect x="40" y="70" width="400" height="200" stroke="#999" stroke-dasharray="4 5"/>
+          <text x="60" y="96" fill="#666" stroke="none">SALESFORCE</text>
+          <rect x="64" y="120" width="160" height="110" fill="#fff" stroke="#e0a800" stroke-width="2" class="ln" pathLength="1"/>
+          <text x="82" y="150" fill="#000" stroke="none" font-size="13">SERVICE CLOUD</text>
+          <text x="82" y="172" fill="#666" stroke="none">B2C customer service</text>
+          <rect x="82" y="196" width="56" height="20" fill="#e0a800" stroke="none" class="pop"/><text x="91" y="210" fill="#000" stroke="none" class="pop">OWNER</text>
+          <rect x="256" y="120" width="160" height="110" fill="#fff" stroke="#999"/>
+          <text x="274" y="150" fill="#000" stroke="none" font-size="13">MARKETING CLOUD</text>
+          <text x="274" y="172" fill="#666" stroke="none">all marketing comms</text>
+          <rect x="274" y="196" width="112" height="20" stroke="#e0a800" class="pop"/><text x="283" y="210" fill="#000" stroke="none" class="pop">MY AUTOMATIONS</text>
+          <path class="ln" pathLength="1" d="M144 230V300H120M144 300H336V230M240 300V318" stroke="#e0a800" stroke-width="2"/>
+          <text x="88" y="336" fill="#666" stroke="none">IT</text><text x="196" y="336" fill="#666" stroke="none">customer service</text><text x="352" y="336" fill="#666" stroke="none">marketing</text>
+          <text x="60" y="40" fill="#666" stroke="none">I coordinate both clouds with IT and customer service</text>
+        </g>
+      </svg>
+      <figcaption class="p-s">Simplified. Yellow is mine.</figcaption>
+    </figure>
+  </article>
 
-    <section class="group" aria-labelledby="g-work" data-reveal>
-      <h3 id="g-work">At work · Silhouette</h3>
-      <ul class="rows">
-        <li data-node><a href="projects/reporting.html"><span class="n">01</span><span class="t"><b>Reporting automation</b><small>Data analyst · since 2024</small></span>
-          <span class="f">A weekly stream of emailed sales reports, pulled together by hand, now flows into the dashboards on its own every day. <span class="arrow">→</span></span>
-          <span class="k">−90%<small>manual work</small></span>
-          <svg class="doodle" viewBox="0 0 120 48" aria-hidden="true"><path pathLength="1" d="M2 6C40 6 48 24 70 24"/><path pathLength="1" d="M2 15C40 15 48 24 70 24"/><path pathLength="1" d="M2 24H70"/><path pathLength="1" d="M2 33C40 33 48 24 70 24"/><path pathLength="1" d="M2 42C40 42 48 24 70 24"/><path pathLength="1" class="o" d="M70 24H98"/><rect x="100" y="14" width="18" height="20" rx="3"/></svg></a></li>
-        <li data-node><a href="projects/case-attribution.html"><span class="n">02</span><span class="t"><b>Click &amp; collect lens attribution</b><small>Analysis · CRM, orders, lab data</small></span>
-          <span class="f">CRM appointments, orders, lab orders and net sales linked into one attribution model, with a baseline to tell signal from noise. <span class="arrow">→</span></span>
-          <span class="k">3<small>systems linked</small></span>
-          <svg class="doodle" viewBox="0 0 120 48" aria-hidden="true"><circle cx="8" cy="8" r="4"/><circle cx="8" cy="24" r="4"/><circle cx="8" cy="40" r="4"/><path pathLength="1" d="M12 8C40 8 44 24 62 24M12 24H62M12 40C40 40 44 24 62 24"/><rect class="if" x="62" y="16" width="16" height="16" rx="3"/><path pathLength="1" class="o" d="M78 24H112"/><circle class="of" cx="114" cy="24" r="3"/></svg></a></li>
-        <li data-node><a href="projects/case-rebuy.html"><span class="n">03</span><span class="t"><b>Rebuy &amp; retention</b><small>Analysis · SQL views in SQLite</small></span>
-          <span class="f">Salesforce customer and sales data cleaned rule by rule into reusable SQL views: rebuy timing, next purchase and lapsed customers. <span class="arrow">→</span></span>
-          <span class="k">2<small>brands, by sales channel</small></span>
-          <svg class="doodle" viewBox="0 0 120 48" aria-hidden="true"><path pathLength="1" d="M4 34H116"/><path pathLength="1" class="o" d="M14 30C20 8 36 8 42 30"/><path pathLength="1" class="o" d="M42 30C48 14 60 14 66 30"/><circle class="if" cx="14" cy="34" r="4"/><circle class="if" cx="42" cy="34" r="4"/><circle class="if" cx="66" cy="34" r="4"/><circle cx="104" cy="34" r="4"/></svg></a></li>
-        <li data-node><a href="projects/salesforce-rollout.html"><span class="n">04</span><span class="t"><b>Salesforce for B2C</b><small>Project lead · system owner</small></span>
-          <span class="f">Took over the Service Cloud project as an intern and made it mine as analyst. On Marketing Cloud, I build the automations. <span class="arrow">→</span></span>
-          <span class="k">−30%<small>developer hours</small></span>
-          <svg class="doodle" viewBox="0 0 120 48" aria-hidden="true"><path pathLength="1" d="M4 36C4 24 14 18 24 22C28 10 46 8 52 20C60 14 72 18 72 28C80 28 84 32 84 36Z"/><path pathLength="1" d="M28 36V44M44 36V44M60 36V44"/><path pathLength="1" class="o" d="M84 30H112"/><circle class="of" cx="114" cy="30" r="3"/></svg></a></li>
-      </ul>
-    </section>
+  <article class="case" data-t="3.5" id="case-ai" aria-labelledby="c4" data-reveal data-fig="On the screen: the AI tools, side by side.">
+    <p class="meta p-s"><span>At work · Silhouette</span><span class="mute">AI project team</span></p>
+    <h3 class="h-l" id="c4">From shadow AI to one central AI tool</h3>
+    <p class="lede p-l">Together with a colleague I wrote Silhouette's AI strategy and AI framework, and the plan to take the company from shadow AI to one central tool.</p>
+    <p class="stack p-s">Tool tests → prices and budget → license rules → go-to-market plan</p>
+    <div class="foot">
+      <div class="price"><b>2</b><span class="p-s">of us wrote the strategy</span></div>
+      <div class="price"><b>1</b><span class="p-s">central tool, not shadow AI</span></div>
+      <a class="cell" href="projects/ai-strategy.html">Read the case</a>
+    </div>
+  </article>
 
-    <section class="group" aria-labelledby="g-research" data-reveal>
-      <h3 id="g-research">Research</h3>
-      <ul class="rows">
-        <li data-node><a href="projects/thesis.html"><span class="n">05</span><span class="t"><b>Spain's fashion split</b><small>Master's thesis · EAE Barcelona · 2026</small></span>
-          <span class="f">Scraped prices and four models: Shein and Temu are a threat Inditex's annual report doesn't name. <span class="arrow">→</span></span>
-          <span class="k">13,486<small>products scraped</small></span>
-          <svg class="doodle" viewBox="0 0 120 48" aria-hidden="true"><path pathLength="1" class="o" d="M10 46V36"/><path pathLength="1" class="o" d="M32 46V35"/><path pathLength="1" d="M54 46V19"/><path pathLength="1" d="M76 46V12"/><path pathLength="1" d="M98 46V2"/></svg></a></li>
-      </ul>
-    </section>
-
-    <section class="group" aria-labelledby="g-data" data-reveal>
-      <h3 id="g-data">Data projects</h3>
-      <ul class="rows">
-        <li data-node><a href="projects/klimaticket.html"><span class="n">06</span><span class="t"><b>KlimaTicket</b><small>Causal inference · public data</small></span>
-          <span class="f">Rail travel ran 10 to 15% above a synthetic Austria without the ticket; no measurable fall in driving. <span class="arrow">→</span></span>
-          <span class="k">+12%<small>rail vs synthetic, 2022–24</small></span>
-          <svg class="doodle" viewBox="0 0 120 48" aria-hidden="true"><line class="dash" x1="62" y1="2" x2="62" y2="46"/><path pathLength="1" d="M2 32L20 30L40 33L62 30L84 30L116 28"/><path pathLength="1" class="o" d="M2 34L20 31L40 34L62 31L84 20L116 12"/></svg></a></li>
-        <li data-node><a href="projects/rent-cap.html"><span class="n">07</span><span class="t"><b>Barcelona rent cap</b><small>Difference-in-differences · public data</small></span>
-          <span class="f">Rents fell about 15% behind comparable uncapped towns. New contracts had already dropped before the cap. <span class="arrow">→</span></span>
-          <span class="k">−15%<small>vs uncapped towns</small></span>
-          <svg class="doodle" viewBox="0 0 120 48" aria-hidden="true"><line class="dash" x1="62" y1="2" x2="62" y2="46"/><path pathLength="1" d="M2 30L24 26L44 22L62 18L84 14L116 10"/><path pathLength="1" class="o" d="M2 32L24 28L44 25L62 21L84 30L116 34"/></svg></a></li>
-      </ul>
-    </section>
-
-    <section class="group" aria-labelledby="g-built" data-reveal>
-      <h3 id="g-built">Built with AI</h3>
-      <ul class="rows">
-        <li data-node><a href="projects/porchlight.html"><span class="n">08</span><span class="t"><b>Porchlight</b><small>iOS app · in testing</small></span>
-          <span class="f">A private app for a friend group's places: a light in the window that says I'm here, come by. <span class="arrow">→</span></span>
-          <span class="k">6 weeks<small>first commit to testing</small></span>
-          <svg class="doodle" viewBox="0 0 120 48" aria-hidden="true"><path pathLength="1" d="M36 46V22L60 4L84 22V46Z"/><path pathLength="1" d="M6 46H114"/><rect class="of" x="52" y="24" width="16" height="12" rx="2"/></svg></a></li>
-        <li data-node><a href="projects/marginalia.html"><span class="n">09</span><span class="t"><b>Marginalia</b><small>iOS app · in testing</small></span>
-          <span class="f">A notebook you talk to: dictate a thought, and an on-device model sees the tasks and events in it. <span class="arrow">→</span></span>
-          <span class="k">0<small>servers, all on the phone</small></span>
-          <svg class="doodle" viewBox="0 0 120 48" aria-hidden="true"><path pathLength="1" d="M2 24C8 10 12 38 18 24S28 6 34 24S44 40 50 24S60 14 66 24"/><path pathLength="1" d="M74 24H84"/><rect x="92" y="10" width="26" height="26" rx="5"/><path pathLength="1" class="o" d="M98 23L104 29L113 17"/></svg></a></li>
-        <li data-node><a href="projects/sprintkit.html"><span class="n">10</span><span class="t"><b>sprintkit</b><small>Claude Code plugin · open source</small></span>
-          <span class="f">A dev team's process for solo projects: refine, build, review, QA, release, retro. <span class="arrow">→</span></span>
-          <span class="k">3<small>quality gates per ticket</small></span>
-          <svg class="doodle" viewBox="0 0 120 48" aria-hidden="true"><rect x="1" y="17" width="14" height="14" rx="3"/><rect x="21" y="17" width="14" height="14" rx="3"/><rect x="41" y="17" width="14" height="14" rx="3"/><rect x="61" y="17" width="14" height="14" rx="3"/><rect x="81" y="17" width="14" height="14" rx="3"/><rect class="of" x="101" y="17" width="14" height="14" rx="3"/><path pathLength="1" class="o" d="M1 40H115"/></svg></a></li>
-      </ul>
-    </section>
-  </div>
-</section>
-
-<section class="tagline" aria-label="What I do">
-  <div class="wrap on-line">
-    <p class="heading-2" id="tagline">Give me a pile of messy numbers. I'll hand back a decision, and the tool that keeps it fresh.</p>
-  </div>
-</section>
-
-<section class="section" id="story" aria-labelledby="story-h">
-  <div class="wrap on-line" data-node>
-    <div class="story" data-reveal>
-      <a class="bezel" href="story.html" aria-label="Watch my story"><img src="img/story-poster.jpg" alt="A still from the 3D story: a drawn volleyball court on paper, with Florian as the one orange figure among white players." width="1440" height="900" loading="lazy"></a>
-      <div>
-        <h2 class="heading-3" id="story-h">From a volleyball court to a data desk</h2>
-        <p class="body-7">Fourteen short scenes in 3D: the court, the family dealership, my first data job, Barcelona. About ninety seconds of scrolling.</p>
-        <div class="actions"><a class="btn ghost" href="story.html"><span aria-hidden="true">▶</span> Watch my story</a></div>
+  <article class="case" data-t="4" id="case-porchlight" aria-labelledby="c3" data-reveal data-fig="Blocks build the phone.">
+    <p class="meta p-s"><span>Built with AI</span><span class="mute">iOS app · in testing</span></p>
+    <h3 class="h-l" id="c3">An iOS app, six weeks from first commit to testing</h3>
+    <p class="lede p-l">I wrote the spec, AI coding agents wrote the code. I'm not an iOS developer.</p>
+    <p class="stack p-s">Spec → AI agents → SwiftUI · RealityKit · iCloud</p>
+    <div class="foot">
+      <div class="price"><b>6 wk</b><span class="p-s">first commit to testing</span></div>
+      <div class="price"><b>0</b><span class="p-s">servers to run</span></div>
+      <a class="cell" href="projects/porchlight.html">Read the case</a>
+    </div>
+    <figure class="stage">
+      <div class="phones">
+        <img src="projects/img/porchlight/02-your-world.jpg" alt="Porchlight: the places shared with you, each a small lit diorama." loading="lazy">
+        <img src="projects/img/porchlight/05-lake-house.jpg" alt="Porchlight: a lake house up close, its windows glowing because someone is home." loading="lazy">
       </div>
-    </div>
+    </figure>
+  </article>
+</section>
+
+<section class="blk" id="more" aria-labelledby="more-h">
+  <div class="hd" data-reveal><h2 class="caps sq" id="more-h">More work</h2></div>
+  <div class="list" data-reveal data-t="5" data-fig="The desk from above.">
+    <p class="thead p-s"><span>No.</span><span>Figure</span><span>Project</span><span style="text-align:right">Type</span></p>
+    <a class="item" href="projects/case-rebuy.html"><span class="id">W01</span><span class="n">2<span>brands</span></span><b>Do customers come back?</b><span class="kind">At work</span></a>
+    <a class="item" href="projects/case-attribution.html"><span class="id">W02</span><span class="n">3<span>systems linked</span></span><b>Click &amp; collect lens attribution</b><span class="kind">At work</span></a>
+    <a class="item" href="projects/thesis.html"><span class="id">W03</span><span class="n">13,486<span>products scraped</span></span><b>Spain's fashion split</b><span class="kind">Thesis</span></a>
+    <a class="item" href="projects/marginalia.html"><span class="id">W04</span><span class="n">0<span>servers, all on the phone</span></span><b>Marginalia</b><span class="kind">Built with AI</span></a>
+    <a class="item" href="projects/sprintkit.html"><span class="id">W05</span><span class="n">3<span>gates per ticket</span></span><b>sprintkit</b><span class="kind">Open source</span></a>
   </div>
 </section>
 
-<section class="section" id="cv" aria-labelledby="cv-h">
-  <div class="wrap on-line">
-    <div class="section-head" data-reveal>
-      <h2 class="heading-2" id="cv-h">Experience and education</h2>
-    </div>
-    <ol class="cv" data-reveal>
-      <li data-node><time>2025 – 2026</time><div><b>MSc Big Data &amp; Analytics <span class="tag">STUDY</span></b><span>EAE Business School, Barcelona. GPA 9.23/10, while working 25 hours a week.</span></div></li>
-      <li data-node><time>Mar 2024 – present</time><div><b>Consumer &amp; Digital Business Data Analyst <span class="tag">WORK</span></b><span>Silhouette International, Linz. B2C sales and marketing reporting, CRM analytics, Salesforce Service and Marketing Cloud, Scrum Master on two initiatives.</span></div></li>
-      <li data-node><time>Mar 2023 – Feb 2024</time><div><b>Digital Business Intern <span class="tag">WORK</span></b><span>Silhouette International, Linz. Dashboards, Salesforce rollout support, forecasting, CRM data structure.</span></div></li>
-      <li data-node><time>2022 – 2023</time><div><b>Exchange semester <span class="tag">STUDY</span></b><span>RISEBA University, Riga.</span></div></li>
-      <li data-node><time>Sep 2021 – Jul 2022</time><div><b>Project Manager, Business Projects <span class="tag">WORK</span></b><span>FH Kufstein Tirol. Two student business projects, teams of four to six.</span></div></li>
-      <li data-node><time>2020 – 2023</time><div><b>BSc Business Management <span class="tag">STUDY</span></b><span>FH Kufstein Tirol. Graduated with distinction.</span></div></li>
+<section class="blk black path" id="path" aria-labelledby="path-h" data-fig="The path. Drag the figure to look around.">
+  <div class="hd" data-reveal><p class="caps sq">The path</p><h2 class="h-l" id="path-h">Came for marketing. Got stuck at the data.</h2><p class="p-l">Five steps, each one up: from athlete and business student to the analyst who now helps decide how a company uses AI.</p></div>
+  <div class="story" id="story">
+   <div class="sticky">
+    <div class="spots"></div>
+    <nav class="chapters" aria-label="Chapters of my path"><button type="button">Court</button><button type="button">Intern</button><button type="button">Analyst</button><button type="button">Barcelona</button><button type="button">AI</button></nav>
+    <div class="progress" aria-hidden="true"><i></i></div>
+    <p class="count h-d" aria-hidden="true">2010</p>
+    <p class="hint p-s" aria-hidden="true">Scroll · drag the figure · tap the yellow dots</p>
+    <div class="pop-card" role="dialog" aria-label="Detail" hidden><button type="button" class="x" aria-label="Close">×</button><b></b><p></p><a href="#"></a></div>
+    <ol class="steps-up" id="steps">
+      <li data-reveal><time class="p-s mute" data-year="2010">2010 – 2023</time><div><h3>Before data</h3><p>Volleyball on Austria's youth and junior national teams until my knee gave out. A BSc in Business Management at FH Kufstein Tirol, an exchange semester in Riga, and a decision not to take over the family car dealership.</p></div></li>
+      <li data-reveal><time class="p-s mute" data-year="2023">Mar 2023</time><div><h3>The intern who tried everything</h3><p>I joined Silhouette's Digital Business unit wanting marketing. My boss let me try it all: performance marketing, e-commerce, operations. I got stuck at the data, taught myself the stack, and took over all of B2C reporting and the Service Cloud project while still an intern.</p><p class="role p-s">Digital Business Intern · Silhouette International, Linz</p></div></li>
+      <li data-reveal><time class="p-s mute" data-year="2024">Mar 2024</time><div><h3>Promoted to data analyst</h3><p>Automated the sales reporting, built the customer rebuy and retention analysis, took full responsibility for Service Cloud, and served as Scrum Master on two cross-departmental initiatives.</p><p class="role p-s">Consumer &amp; Digital Business Data Analyst · Silhouette</p></div></li>
+      <li data-reveal><time class="p-s mute" data-year="2025">2025 – 2026</time><div><h3>Barcelona: work by day, study by night</h3><p>An MSc in Big Data &amp; Analytics at EAE Business School, in a city where I knew no one. Twenty-five hours a week for Silhouette during the day, lectures every evening, the city on weekends. Finished with 9.23 out of 10, and got hooked on AI.</p><p class="role p-s">MSc Big Data &amp; Analytics · EAE Business School</p></div></li>
+      <li data-reveal><time class="p-s mute" data-year="Now">2026 – now</time><div><h3>Back in Austria, building with AI</h3><p>Full-time at Silhouette again, and in the AI project team: together with a colleague I wrote the company's AI strategy and AI framework, from tool tests and license rules to the plan away from shadow AI. Evenings go to building: analytics projects on public data, two iOS apps and a Claude Code plugin, all made with AI coding agents.</p><p class="role p-s">Data analyst · AI project team · Silhouette</p></div></li>
     </ol>
-    <dl class="skills" data-reveal>
-      <div><dt>Tools</dt><dd>SQL, Python, Looker Studio, Power BI, Salesforce (Sales, Service and Marketing Cloud, CRM Analytics), Google Analytics 4, Power Automate, n8n, Excel, Claude Code</dd></div>
-      <div><dt>Languages</dt><dd>German (native), English (C1)</dd></div>
-    </dl>
-    <p class="after-cv"><a class="btn" href="Florian-Haberhauer-CV.pdf" target="_blank" rel="noopener">View the full CV <span class="mono" aria-hidden="true">PDF</span><span class="sr-only"> (opens in a new tab)</span></a></p>
+   </div>
   </div>
 </section>
 
-<section class="section contact" id="contact" aria-labelledby="contact-h">
-  <div class="wrap on-line">
-    <div data-node data-reveal>
-      <h2 class="heading-2" id="contact-h">Hiring for a data role? Let's talk.</h2>
-      <p class="body-7 muted" style="margin-top: var(--s-200)">Based in Amstetten, Austria, open to relocation. Email is the fastest way to reach me.</p>
-      <a class="email" href="mailto:haberhauer34@gmail.com?subject=Hello%20Florian">haberhauer34@gmail.com</a>
-      <div class="actions"><button class="btn ghost small" type="button" id="copy">Copy email</button><a class="btn ghost small" href="https://www.linkedin.com/in/florian-haberhauer-774868225" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a><a class="btn ghost small" href="https://github.com/Haberhau" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a></div>
-      <p class="status" id="copyStatus" role="status"></p>
+<section class="blk" aria-labelledby="skills-h">
+  <div class="hd" data-reveal><h2 class="caps sq" id="skills-h">Skills</h2></div>
+  <dl class="skills" data-reveal>
+    <div><dt class="p-s">Data</dt><dd class="p-l">SQL, Python, CRM Analytics, Looker Studio, Power BI, GA4</dd></div>
+    <div><dt class="p-s">Systems</dt><dd class="p-l">Service Cloud, Marketing Cloud, n8n, Power Automate</dd></div>
+    <div><dt class="p-s">AI</dt><dd class="p-l">AI strategy and frameworks, AI tool evaluation, license and budget planning, Microsoft Copilot and its admin side, Langdock, Claude Code, AI coding agents, on-device models</dd></div>
+    <div><dt class="p-s">Languages</dt><dd class="p-l">German, English (C1)</dd></div>
+  </dl>
+</section>
+
+<section class="blk lamp close" id="contact" aria-labelledby="contact-h" data-fig="Turning round to you.">
+  <div class="hd" data-reveal><p class="caps sq">Contact</p></div>
+  <h2 class="h-l" id="contact-h" data-reveal>Data or AI, I like it best when it ends in a decision. <span>Let's talk.</span></h2>
+  <div data-reveal>
+    <a class="email h-l" href="mailto:haberhauer34@gmail.com?subject=Hello%20Florian">haberhauer34@gmail.com</a>
+    <div class="cells">
+      <button class="cell" type="button" id="copy">Copy email</button>
+      <a class="cell" href="https://www.linkedin.com/in/florian-haberhauer-774868225" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+      <a class="cell fill" href="Florian-Haberhauer-CV.pdf" download="Florian-Haberhauer-CV.pdf">Download CV</a>
     </div>
+    <div class="row p-s"><span class="status" id="copyStatus" role="status">Based in Austria, open to relocation.</span><a href="https://github.com/Haberhau" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a></div>
   </div>
 </section>
 </main>
 
-<footer class="foot">
-  <div class="wrap"><span>© 2026 · Disclosure (§ 25 MedienG): Florian Haberhauer, Amstetten, Austria</span>
-    <nav aria-label="Footer"><a href="story.html">My story</a><a href="privacy.html">Privacy</a></nav></div>
+<footer>
+  <div><span class="p-s mute">Links</span><a href="#work">Work</a><a href="#path">Path</a><a href="Florian-Haberhauer-CV.pdf" download="Florian-Haberhauer-CV.pdf">CV</a></div>
+  <div><span class="p-s mute">Follow</span><a href="https://www.linkedin.com/in/florian-haberhauer-774868225" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Haberhau" target="_blank" rel="noopener">GitHub</a></div>
+  <div><span class="p-s mute">Support</span><a href="privacy.html">Privacy</a></div>
+  <p class="legal">Florian Haberhauer, Amstetten, Austria<br>© 2026 · <a href="privacy.html#disclosure">Disclosure under § 25 MedienG</a></p>
 </footer>
 
 <script>
-// Current section in the nav
-const navLinks = [...document.querySelectorAll('[data-nav]')];
-const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.toggleAttribute('aria-current', a.dataset.nav === e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
-// The hero and the story teaser have no nav link: entering them clears the highlight
-['work', 'cv', 'contact', 'story'].forEach(id => spy.observe(document.getElementById(id)));
-spy.observe(document.querySelector('.hero'));
+// Page: menu, reveals, nav and caption following the reader, the readout count-up, the path's year, copy email.
+(() => {
+  const root = document.documentElement;
+  const btn = document.querySelector('.menu-btn'), behind = [document.querySelector('main'), document.querySelector('footer')];
+  const setMenu = open => { root.classList.toggle('menu-open', open); btn.setAttribute('aria-expanded', open); btn.textContent = open ? 'Close' : 'Menu'; behind.forEach(el => el.inert = open); };
+  btn.onclick = () => setMenu(!root.classList.contains('menu-open'));
+  document.querySelectorAll('.panel a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-// Tagline: each word lights up as it crosses 60% of the viewport
-const tagline = document.getElementById('tagline');
-tagline.innerHTML = tagline.textContent.split(' ').map(w => `<span class="w${/decision|tool/.test(w) ? ' accent' : ''}">${w}</span>`).join(' ');
-const words = [...tagline.querySelectorAll('.w')];
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); e.target.querySelectorAll('.draw').forEach(d => d.classList.add('in')); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
 
-// The line: from the court's baseline on the monitor, down the page, one dot per project, job and contact.
-const main = document.querySelector('main'), svg = document.getElementById('spine');
-const track = svg.querySelector('.track'), drawn = svg.querySelector('.drawn'), dots = svg.querySelector('.dots');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let samples = [], nodes = [], total = 0, introStart = performance.now();
-function layout() {
-  const m = main.getBoundingClientRect(), rel = r => ({ x: r.left - m.left, y: r.top - m.top, w: r.width, h: r.height });
-  const s = rel(document.getElementById('lineStart').getBoundingClientRect());
-  const firstLine = document.querySelector('.on-line'), cs = getComputedStyle(firstLine);
-  const lx = rel(firstLine.getBoundingClientRect()).x + parseFloat(cs.paddingLeft) / 2;
-  const heroEnd = rel(document.querySelector('.hero').getBoundingClientRect()); const yA = heroEnd.y + heroEnd.h - 24;
-  // offsetTop, not the bounding box: the scroll reveal moves elements 32px while they fade in
-  const top = el => { let y = 0; for (let n = el; n && n !== main; n = n.offsetParent) y += n.offsetTop; return y; };
-  const pts = [...document.querySelectorAll('[data-node]')].map(el => top(el) + 36);
-  const yEnd = pts.at(-1);
-  const drop = Math.max(s.y + 40, Math.min(yA - 120, s.y + 160));
-  const d = `M${s.x} ${s.y} V${drop} C${s.x} ${drop + 110} ${lx} ${yA - 60} ${lx} ${yA + 40} V${yEnd}`;
-  track.setAttribute('d', d); drawn.setAttribute('d', d);
-  total = drawn.getTotalLength(); samples = [];
-  for (let l = 0; l <= total; l += 6) samples.push([l, drawn.getPointAtLength(l).y]);
-  drawn.style.strokeDasharray = total;
-  dots.innerHTML = ''; nodes = pts.map(y => { const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('cx', lx); c.setAttribute('cy', y); c.setAttribute('r', 5); dots.append(c); return { c, len: lengthAt(y) }; });
-}
-function lengthAt(y) {   // the line runs downward, so length grows with y: binary search the samples
-  if (!samples.length) return 0;   // a scroll can arrive before the first layout (page opened already scrolled, e.g. at #work)
-  let lo = 0, hi = samples.length - 1; if (y <= samples[0][1]) return 0;
-  while (lo < hi) { const mid = (lo + hi) >> 1; if (samples[mid][1] < y) lo = mid + 1; else hi = mid; }
-  return samples[lo][0];
-}
-let queued = false;
-function frame(now) {
-  queued = false;
-  const m = main.getBoundingClientRect();
-  const target = lengthAt(innerHeight * .62 - m.top);
-  // On load the line first runs out of the screen, after the court has drawn itself; once it has caught up, it follows the scroll directly
-  const intro = reduced || introDone ? Infinity : Math.max(0, now - introStart - 1300) * 1.1;
-  if (intro >= target) introDone = true;
-  const len = Math.min(target, intro);
-  drawn.style.strokeDashoffset = total - len;
-  nodes.forEach(n => n.c.classList.toggle('lit', len >= n.len));
-  words.forEach(w => w.classList.toggle('on', reduced || w.getBoundingClientRect().top < innerHeight * .6));
-  if (intro < target) queue();
-}
-let introDone = false;
-const queue = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
-addEventListener('scroll', queue, { passive: true });
-addEventListener('resize', () => { layout(); queue(); });
-document.fonts.ready.then(() => { layout(); queue(); });
-new ResizeObserver(() => { layout(); queue(); }).observe(main);
+  const links = [...document.querySelectorAll('[data-nav]')], cap = document.getElementById('figcap'), num = document.getElementById('fignum');
+  const figs = [...document.querySelectorAll('[data-fig]')], two = n => String(n).padStart(2, '0');
+  const spy = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
+    if (e.target.dataset.fig) { cap.textContent = e.target.dataset.fig; num.textContent = 'Fig. ' + two(figs.indexOf(e.target) + 1); }
+    if (e.target.id) links.forEach(a => a.toggleAttribute('aria-current', a.dataset.nav === e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+  ['do', 'work', 'path', 'contact'].forEach(id => spy.observe(document.getElementById(id)));
+  // the room takes the colour of the block beside it (room.js reads canvas.dataset.bg), the caption its ink
+  const canvas = document.getElementById('room'), plate = document.querySelector('.plate');
+  const tint = el => { const cs = getComputedStyle(el); canvas.dataset.bg = cs.backgroundColor; plate.style.color = cs.color; root.style.setProperty('--strip', cs.backgroundColor); };
+  tint(document.querySelector('.hero'));
+  const blocks = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && tint(e.target)), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('main > .blk').forEach(el => blocks.observe(el));
+  figs.forEach(el => spy.observe(el));
 
-// Copy email, with a calm confirmation or a clear failure
-document.getElementById('copy').onclick = async () => {
-  const status = document.getElementById('copyStatus');
-  try { await navigator.clipboard.writeText('haberhauer34@gmail.com'); status.textContent = 'Email copied.'; }
-  catch { status.textContent = 'Copy failed. Select the address above instead.'; }
-};
+  // the big year follows the chapter room.js marks as current
+  const chips = [...document.querySelectorAll('.chapters button')], count = document.querySelector('.count'), years = [...document.querySelectorAll('#steps time')].map(t => t.dataset.year);
+  new MutationObserver(() => { const i = chips.findIndex(b => b.hasAttribute('aria-current')); if (i >= 0) count.textContent = years[i]; })
+    .observe(document.querySelector('.chapters'), { subtree: true, attributes: true, attributeFilter: ['aria-current'] });
+
+  // the numbers count up once, like a readout, when the block comes into view
+  const cio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; cio.unobserve(e.target);
+    const el = e.target, m = el.textContent.match(/^(\D*)([\d.]+)(.*)$/);
+    if (!m || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const [, pre, n, post] = m, dec = (n.split('.')[1] || '').length, t0 = performance.now();
+    const step = now => { const t = Math.min(1, (now - t0) / 1400); el.textContent = pre + (n * (1 - Math.pow(1 - t, 3))).toFixed(dec) + post; if (t < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step); }), { threshold: .6 });
+  document.querySelectorAll('.facts dt').forEach(el => cio.observe(el));
+
+  document.getElementById('copy').onclick = async () => {
+    const s = document.getElementById('copyStatus');
+    try { await navigator.clipboard.writeText('haberhauer34@gmail.com'); s.textContent = 'Email copied.'; }
+    catch { s.textContent = 'Copy failed. Select the address above instead.'; }
+  };
+})();
 </script>
-<script src="js/site.js?v=3" defer></script>
+<script type="module">
+// Load the room once the page is up; if it fails, fall back to the plain page.
+if (document.documentElement.classList.contains('room'))
+  import('./js/room.js?v=1').then(m => m.start()).catch(err => { console.warn('room off:', err); document.documentElement.classList.remove('room'); });
+</script>
 </body>
 </html>
